@@ -211,7 +211,7 @@
     var s = stages[i];
     H.all("button", $("track")).forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
     $("stage").innerHTML = '<div class="io"><div><span class="k">In</span><span class="v">' + s.inn + '</span></div><div><span class="k">Out</span><span class="v">' + s.out + '</span></div><div><span class="k">Ends as</span>' + chip(s.mol) + '</div><div><span class="k">Takes</span><span>' + s.time + "</span></div></div>" +
-      "<div><p>" + s.what + "</p><p><strong>Why.</strong> " + s.why + '</p></div><div class="pic"><svg class="draw" viewBox="0 0 360 98" aria-hidden="true">' + pics[i] + "</svg></div>";
+      "<div><p>" + s.what + "</p><p><strong>Why.</strong> " + s.why + '</p></div><div class="pic"><svg class="sketch" viewBox="0 0 360 98" aria-hidden="true">' + pics[i] + "</svg></div>";
   }
   stages.forEach(function (s, i) {
     var b = H.h("button", { type: "button", "aria-pressed": "false" }, '<span class="dot"></span><b>' + s.t + "</b><small>" + s.s + "</small>");
@@ -239,7 +239,7 @@
   var mini = $("mini"), marker, drop;
   (function () {
     mini.setAttribute("viewBox", "0 0 300 300");
-    var x0 = 46, x1 = 290, y0 = 250, y1 = 20, d = "", l, c;
+    var x0 = 46, x1 = 280, y0 = 250, y1 = 20, d = "", l, c;
     function X(c) { return x0 + (x1 - x0) * (Math.log(c) / Math.LN10 + 1) / 4; }
     function Y(r) { return y0 - (y0 - y1) * r / 0.06; }
     [0, 0.02, 0.04, 0.06].forEach(function (v) {

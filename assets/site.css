@@ -114,6 +114,7 @@ li::marker { color: var(--ink-3); }
 strong, b { font-weight: 700; }
 .mono, .seq { font-family: var(--mono); }
 .seq { letter-spacing: 0.12em; white-space: nowrap; }
+@media (max-width: 24rem) { .formula .seq { font-size: 0.8em; letter-spacing: 0.06em; } }
 .small { font-size: 0.9rem; color: var(--ink-2); }
 .skip { position: absolute; left: -999px; top: 0.5rem; background: var(--mark); color: var(--dark); padding: 0.5rem 0.9rem; border-radius: 6px; z-index: 50; font-weight: 700; }
 .skip:focus { left: 0.5rem; }
@@ -376,12 +377,12 @@ button.term:hover, button.term[aria-expanded="true"] { border-bottom-color: var(
 .ask p strong { color: var(--ink); }
 
 /* the workflow track */
-.track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; position: relative; margin-bottom: 1.2rem; }
-.track button { position: relative; border: 0; background: none; cursor: pointer; text-align: left; padding: 0 0.6rem 0 0; color: var(--ink-2); }
+.track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; position: relative; margin-bottom: 1.2rem; container-type: inline-size; }
+.track button { position: relative; align-self: start; border: 0; background: none; cursor: pointer; text-align: left; padding: 0 0.6rem 0 0; color: var(--ink-2); }
 .track button .dot { display: block; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--surface); border: 2px solid var(--rule-2); margin-bottom: 0.7rem; position: relative; z-index: 1; transition: background-color 200ms ease, border-color 200ms ease, transform 200ms var(--ease-out); }
 .track button::before { content: ""; position: absolute; left: 0.5rem; right: -0.5rem; top: 0.5rem; height: 2px; background: var(--rule-2); }
 .track button:last-child::before { display: none; }
-.track button b { display: block; font-family: var(--display); font-size: 1rem; line-height: 1.2; color: var(--ink); letter-spacing: -0.01em; }
+.track button b { display: block; font-family: var(--display); font-size: clamp(0.75rem, 2.7cqw, 1rem); line-height: 1.2; color: var(--ink); letter-spacing: -0.01em; }
 .track button small { display: block; font-size: 0.84rem; margin-top: 0.2rem; }
 .track button[aria-pressed="true"] .dot { background: var(--ink); border-color: var(--ink); transform: scale(1.15); }
 .track button:active .dot { transform: scale(0.95); }
@@ -394,7 +395,7 @@ button.term:hover, button.term[aria-expanded="true"] { border-bottom-color: var(
 .stage p { margin-bottom: 0.6rem; }
 .strand { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--mono); font-size: 0.82rem; padding: 0.12rem 0.55rem; border-radius: 99px; border: 1px solid var(--rule-2); background: var(--paper); color: var(--ink); white-space: nowrap; }
 .strand svg { width: 1.6rem; height: 0.7rem; }
-@media (max-width: 46rem) { .track { grid-template-columns: 1fr; gap: 0.2rem; } .track button { display: grid; grid-template-columns: 1.8rem 1fr; padding: 0.3rem 0; } .track button::before { display: none; } .track button .dot { margin: 0.15rem 0 0; grid-row: span 2; } .stage { grid-template-columns: 1fr; } }
+@media (max-width: 46rem) { .track { grid-template-columns: 1fr; gap: 0.2rem; } .track button b { font-size: 1rem; } .track button { display: grid; grid-template-columns: 1.8rem 1fr; padding: 0.3rem 0; } .track button::before { display: none; } .track button .dot { margin: 0.15rem 0 0; grid-row: span 2; } .stage { grid-template-columns: 1fr; } }
 
 /* contents list on the home page */
 .contents { list-style: none; padding: 0; margin: 2rem 0 0; border-top: 1px solid var(--ink); }
@@ -641,17 +642,18 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--code); padd
 .gallery figcaption b { color: var(--ink); display: block; }
 @media (max-width: 46rem) { .gallery { grid-template-columns: 1fr; } }
 
-/* ---------- small drawings ---------- */
+/* ---------- small drawings on the homepage ----------
+   Their own class, .sketch: the .draw rules further down are for the bigger figures on Basics and Workflow. */
 .stage .pic { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 0.9rem; }
 .pic svg { width: 100%; max-height: 7.5rem; }
-.draw .d-line { stroke: var(--ink-2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.draw .d-thin { stroke: var(--rule-2); fill: none; stroke-width: 1.5; stroke-linecap: round; }
-.draw .d-fill { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.8; }
-.draw .d-mark { fill: var(--mark); stroke: var(--mk-stroke); stroke-width: 1; }
-.draw .d-blue { stroke: var(--blue); fill: none; stroke-width: 2.4; stroke-linecap: round; }
-.draw .d-bluefill { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 1.6; }
-.draw .d-lig { fill: var(--lig); }
-.draw text { font-size: 11px; fill: var(--ink-3); }
+.sketch .d-line { stroke: var(--ink-2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sketch .d-thin { stroke: var(--rule-2); fill: none; stroke-width: 1.5; stroke-linecap: round; }
+.sketch .d-fill { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.8; }
+.sketch .d-mark { fill: var(--mark); stroke: var(--mk-stroke); stroke-width: 1; }
+.sketch .d-blue { stroke: var(--blue); fill: none; stroke-width: 2.4; stroke-linecap: round; }
+.sketch .d-bluefill { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 1.6; }
+.sketch .d-lig { fill: var(--lig); }
+.sketch text { font-size: 12px; fill: var(--ink-3); }
 
 /* the folder drawing on the Claude page */
 .tree { font-family: var(--mono); font-size: 0.9rem; line-height: 1.75; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 1rem 1.2rem; margin: 1.2rem 0 1.6rem; overflow-x: auto; }
@@ -664,7 +666,7 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--code); padd
 .lablink { display: inline-flex; align-items: center; gap: 0.4rem; }
 .lablink svg { width: 0.95rem; height: 0.95rem; }
 .hero-play .hint { top: 0.45rem; right: auto; left: 20.5rem; }
-@media (max-width: 34rem) { .hero-play .hint { top: -1.9rem; left: 0; } }
+@media (max-width: 80rem) { .hero-play { margin-top: 2.6rem; } .hero-play .hint { top: -1.9rem; left: 0; } }
 @media (max-width: 34rem) {
   .hero-play { margin-top: 2.6rem; }
   .hero-how { top: 2.7rem; }
