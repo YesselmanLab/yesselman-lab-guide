@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Words · Yesselman Lab RNA Mapping Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem("guide_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+</head>
+<body data-page="words">
+<div id="mast"></div>
+<main id="main">
+  <div class="night head-band">
+  <header class="page-head">
+    <div>
+    <h1>What does that word mean?</h1>
+    <p class="lede">Every special word used in this guide, in one list. On the other pages, a word with a dotted underline opens the same definition where you are reading.</p>
+    </div>
+    <div class="head-art" id="headart"></div>
+  </header>
+  </div>
+  <div class="page-body single">
+    <article class="prose">
+      <label class="sr" for="q">Search the list</label>
+      <input class="search" id="q" type="search" placeholder="Type to search, for example: stem" autocomplete="off">
+      <p class="small" id="count" aria-live="polite"></p>
+      <dl class="words" id="words"></dl>
+      <nav id="next"></nav>
+    </article>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var host = H.$("words"), rows = [];
+  Object.keys(H.WORDS).sort(function (a, b) { return a.toLowerCase().localeCompare(b.toLowerCase()); }).forEach(function (k) {
+    var row = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = k; dd.textContent = H.WORDS[k];
+    row.appendChild(dt); row.appendChild(dd); host.appendChild(row);
+    rows.push([row, (k + " " + H.WORDS[k]).toLowerCase()]);
+  });
+  function filter() {
+    var q = H.$("q").value.trim().toLowerCase(), n = 0;
+    rows.forEach(function (r) { var show = !q || r[1].indexOf(q) >= 0; r[0].hidden = !show; if (show) { n++; } });
+    H.$("count").textContent = q ? (n === 0 ? "No word matches. Try a shorter search." : n + " of " + rows.length + " words") : rows.length + " words";
+  }
+  H.$("q").addEventListener("input", filter); filter();
+})();
+</script>
+</body>
+</html>

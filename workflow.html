@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The workflow · Yesselman Lab RNA Mapping Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem("guide_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+</head>
+<body data-page="workflow">
+<div id="mast"></div>
+<main id="main">
+  <div class="night head-band">
+  <header class="page-head">
+    <div>
+    <h1>How do you get from ordered DNA to one number per base?</h1>
+    <p class="lede">The DMS reaction takes six minutes. Everything around it takes days. This page is the map of the whole route, and then a close look at the two bench days that the robot will take over.</p>
+    </div>
+    <div class="head-art" id="headart"></div>
+  </header>
+  </div>
+  <div class="page-body">
+    <nav class="rail" id="rail"></nav>
+    <article class="prose">
+
+      <h2>The whole route in plain words</h2>
+      <p>New to all of this? Start with this figure. It follows one RNA from start to finish, one step at a time. Everything further down the page is the same story with more detail.</p>
+      <p class="small">If A, C, G and U do not mean anything to you yet, read <a href="basics.html#new">the start of Basics</a> first. It takes a few minutes.</p>
+
+      <figure class="fig">
+        <div class="fig-body" data-hint="Press Next">
+          <div class="fig-cols">
+            <svg id="story" class="draw" viewBox="0 0 340 200" role="img" aria-label=""></svg>
+            <div>
+              <p class="storycount" id="storycount"></p>
+              <div class="readout" id="storyout" aria-live="polite" style="min-height:12rem"></div>
+            </div>
+          </div>
+          <div class="controls below"><button class="btn" id="storyback" type="button">Back</button><button class="btn primary" id="storynext" type="button">Next</button></div>
+        </div>
+        <figcaption>One RNA, from ordered DNA to a number. A simplified drawing, and the count in the last step is made up.</figcaption>
+      </figure>
+
+      <p>Five words come back in every stage. The rest can wait until you meet them.</p>
+      <dl class="plainwords">
+        <div><dt>Enzyme</dt><dd>A protein that does one chemical job. Here, most of them copy DNA or RNA.</dd></div>
+        <div><dt>Primer</dt><dd>A short piece of DNA that tells a copying enzyme where to start.</dd></div>
+        <div><dt>PCR</dt><dd>A way to copy DNA many times, by heating and cooling the tube again and again.</dd></div>
+        <div><dt>Column</dt><dd>A small tube that holds on to RNA or DNA while everything else is washed away. This is how we clean a sample.</dd></div>
+        <div><dt>Gel</dt><dd>A slab that sorts DNA or RNA by size, so we can see whether we made the right thing.</dd></div>
+      </dl>
+      <div class="keep"><p>If this is your first week, the figure above and the five stages below are enough. Leave the 14 steps until you have watched someone do them.</p></div>
+
+      <h2>Put the stages in order</h2>
+      <p>You already know three facts: we study RNA, DMS marks the RNA, and a sequencer counts the result. Two more: a sequencer reads DNA, and the company we order from delivers DNA. Use them.</p>
+
+      <figure class="fig">
+        <div class="fig-body">
+          <p class="task">Move the stages until they are in the order they happen. Then press Check.</p>
+          <ol class="order" id="order"></ol>
+          <div class="controls below"><button class="btn primary" id="ordercheck" type="button">Check</button></div>
+          <div class="readout" id="orderout" aria-live="polite" style="margin-top:0.9rem"><p>Use the arrows on each line.</p></div>
+        </div>
+        <figcaption>The five stages of the workflow, shuffled.</figcaption>
+      </figure>
+
+      <h2>The five stages</h2>
+      <p>Click each stage to see what goes in, what comes out and why it is there.</p>
+
+      <figure class="fig">
+        <div class="fig-body">
+          <div class="track" id="track" role="group" aria-label="The five stages"></div>
+          <div class="stage" id="stage" aria-live="polite" style="min-height:14rem"></div>
+        </div>
+        <figcaption>The workflow by hand. Sizes and times are for the lab's training RNA, and the times are estimates from first runs. bp means base pairs of double-stranded DNA. nt means nucleotides (bases) of a single strand.</figcaption>
+      </figure>
+
+      <h2>DNA, then RNA, then DNA again</h2>
+      <p>The molecule changes type twice, and each change has a reason.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Type</th><th>Where</th><th>Why this type</th></tr></thead>
+          <tbody>
+            <tr><td>DNA</td><td>Primer assembly</td><td>DNA is stable and cheap to build. It is the template we keep in the freezer.</td></tr>
+            <tr><td>RNA</td><td>Transcription, and the first half of chemical mapping</td><td>RNA is the molecule we study. It is fragile, so we make it when we need it.</td></tr>
+            <tr><td>DNA</td><td>The second half of chemical mapping, and sequencing</td><td>The sequencer reads DNA. The DMS marks are copied into DNA as mutations.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>The ideas behind the stages</h2>
+      <p>Chemical mapping gets its own part below. For the other stages, open each line.</p>
+      <details>
+        <summary>Primer assembly: there is no template in the tube</summary>
+        <p><b>Why.</b> We need a DNA that carries our sequence. Long DNA is expensive to order. Short pieces are cheap.</p>
+        <p><b>How it works.</b> The six short pieces overlap at their ends. They pair with each other, and an enzyme fills in the gaps, so the pieces act as each other's template. Once one full-length DNA exists, it is copied again and again, like a normal <button class="term">PCR</button>.</p>
+        <p><b>What goes wrong.</b> A product of the wrong size. That is why we run a gel and cut out only the band of the right size, 222 bp.</p>
+      </details>
+      <details>
+        <summary>Primer assembly: why the DNA starts with a T7 promoter</summary>
+        <p><b>Why.</b> The enzyme that makes RNA in the next stage, T7 RNA polymerase, only starts at its own start signal, the <button class="term">T7 promoter</button>. No promoter, no RNA.</p>
+        <p><b>How it works.</b> The enzyme binds the double-stranded promoter, opens it and starts at one exact base. So every RNA molecule has the same first base.</p>
+        <p><b>What goes wrong.</b> If RNA molecules started at different bases, position 10 in one molecule would not be position 10 in another, and counting per position would fail.</p>
+      </details>
+      <details>
+        <summary>Transcription: why the tube goes cloudy</summary>
+        <p><b>Why.</b> The reaction runs for 2 hours at 37 °C, the temperature at which the enzyme works best.</p>
+        <p><b>How it works.</b> Each base added to the RNA releases one pyrophosphate. Pyrophosphate and magnesium form a solid, which makes the tube cloudy.</p>
+        <p><b>What goes wrong.</b> A clear tube after 2 hours means the reaction did not go.</p>
+      </details>
+      <details>
+        <summary>Transcription: why DNase, then a column</summary>
+        <p><b>Why.</b> The tube still holds the DNA template. We want only RNA.</p>
+        <p><b>How it works.</b> DNase cuts DNA and leaves RNA alone. The column then removes the enzymes and the leftover building blocks. The RNA is 202 nt and the DNA was 222 bp. The missing 20 are the promoter and a few bases before it, which are never copied.</p>
+        <p><b>What goes wrong.</b> Do not pause between the DNase and the column. The DNase is still active, and only the column removes it.</p>
+      </details>
+      <details>
+        <summary>Sequencing: how a sequencer reads a DNA molecule</summary>
+        <p><b>How it works.</b> Each library molecule has an <button class="term">adapter</button> at both ends. The adapters stick to a glass slide called the <button class="term">flow cell</button>. Each molecule is copied in place into a cluster of about 1,000 identical copies, so that it is bright enough for a camera. Then the copy is built one base at a time. Each base carries a coloured label, and the machine takes a picture after every base.</p>
+        <p><b>Why it matters to us.</b> Our signal is mutations. A base the machine reads wrongly looks the same as a real DMS mark. It is part of the background that every DMS signal has to stand above.</p>
+      </details>
+      <details>
+        <summary>Data processing: from one big file to one number per base</summary>
+        <p><b>How it works.</b> First the reads are sorted by <button class="term">barcode</button>, so every read goes back to its sample. This is called <button class="term">demultiplexing</button>. Then each read is matched to the RNA it came from. Then mutations are counted at every position. <a href="data.html">Reading the data</a> lets you do the counting yourself.</p>
+      </details>
+      <div class="keep"><p>DNA is the stable template, RNA is what we probe, and DNA again is what the sequencer reads.</p></div>
+
+      <h2>Two days at the bench</h2>
+      <p>Chemical mapping is the part the robot will take over. To judge whether the robot does it right, you need to know what a person does, in what order, and why. By hand it is about nine hours, split over two days. Click a block.</p>
+
+      <figure class="fig">
+        <div class="fig-body">
+          <p class="day">Day 1: the RNA half, about 5 h 10</p>
+          <div class="tl" id="tl1" role="group" aria-label="Day 1 blocks"></div>
+          <p class="day">Day 2: the DNA half, about 4 h</p>
+          <div class="tl" id="tl2" role="group" aria-label="Day 2 blocks"></div>
+          <p class="legend"><span><i></i>hands-on</span><span><i class="w"></i>waiting</span><span>A wider block takes longer.</span></p>
+          <div class="readout" id="tlout" aria-live="polite" style="min-height:8.5rem"><p>Click a block. Letters A to I are the blocks in order.</p></div>
+        </div>
+        <figcaption>Chemical mapping by hand: about 4 h 35 of pipetting and 4 h 35 of waiting. The hands-on half is what the robot is for. Times are estimates from first runs.</figcaption>
+      </figure>
+
+      <h2>Where you can stop, and where you cannot</h2>
+      <p>Some points are safe for a night. Some allow a short break. At some you must keep going. The rule behind all of them: <strong>RNA is fragile, and RNA carrying DMS marks is more fragile still. DNA is stable.</strong></p>
+      <div class="safety">
+        <h3>Never stop here</h3>
+        <p>Between adding DMS and adding the <button class="term">quench</button>. It is exactly 6 minutes, with a stopwatch in your hand. Too long, and the data cannot be used.</p>
+      </div>
+      <p>Now use the rule. For each moment below, decide what you can do.</p>
+
+      <figure class="fig">
+        <div class="fig-body">
+          <p class="task" id="stopq"></p>
+          <div class="controls" id="stopbtns" role="group" aria-label="Your decision">
+            <button class="btn" data-s="go" type="button">Keep going</button>
+            <button class="btn" data-s="short" type="button">Short break only</button>
+            <button class="btn" data-s="night" type="button">Safe overnight</button>
+          </div>
+          <div class="readout" id="stopout" aria-live="polite"><p>Six moments. Pick one answer for each.</p></div>
+          <div class="controls below"><button class="btn primary" id="stopnext" type="button" disabled>Next moment</button></div>
+        </div>
+        <figcaption>Can you stop here? Six moments from the two days.</figcaption>
+      </figure>
+
+      <h2>Every step, with its reason</h2>
+      <p>These are the 14 steps in order, in four groups. Open a step to see why it is done, how it works and what goes wrong. You do not need to memorise them today. Come back to this list when you watch the robot do the same steps.</p>
+
+      <h3>Make the RNA fold</h3>
+      <details><summary>1. Dilute the RNA and measure it again</summary>
+        <p><b>Why.</b> The stock RNA is so concentrated that the volume needed would be too small to pipette well.</p>
+        <p><b>How it works.</b> Dilute, measure the dilution, and use the measured number for every later calculation.</p>
+        <p><b>What goes wrong.</b> A wrong RNA amount in every tube, and nobody notices until the data come back.</p></details>
+      <details><summary>2. Heat to 90 °C and cool, in water</summary>
+        <p><b>Why.</b> RNA straight from transcription and purification is not in its proper fold.</p>
+        <p><b>How it works.</b> Heat removes the wrong folds the RNA got stuck in. On cooling it can fold again from the start.</p>
+        <p><b>What goes wrong.</b> Never heat RNA with magnesium in the tube. At 90 °C magnesium helps to break the RNA chain. So: heat in water, cool, then add the folding buffer.</p></details>
+      <details><summary>3. Add folding buffer, 30 minutes at 25 °C</summary>
+        <p><b>Why.</b> The RNA must be in its final shape before DMS goes in. The buffer supplies magnesium and a buffering salt, sodium cacodylate.</p>
+        <p><b>How it works.</b> The RNA chain is negatively charged, so its parts push each other away. Magnesium offsets that charge and lets the RNA pack into its shape. Thirty minutes lets every molecule get there.</p>
+        <p><b>What goes wrong.</b> We use cacodylate and never the common buffer Tris. Tris reacts with DMS, so the buffer would use up the DMS. Cacodylate contains arsenic: gloves on, and waste in the right container.</p></details>
+
+      <h3>Turn structure into chemistry</h3>
+      <details><summary>4. Make the DMS working solution, diluted in ethanol</summary>
+        <p><b>Why.</b> We need a small dose that is the same every time.</p>
+        <p><b>How it works.</b> Diluting DMS lets us pipette a volume that a pipette can measure well, not a tiny volume of pure DMS.</p>
+        <p><b>What goes wrong.</b> DMS reacts with moisture in the air. An old bottle is weaker and acidic, so results are no longer comparable from week to week. The working solution is made fresh, right before use, because it evaporates. Fume hood only.</p></details>
+      <details><summary>5. The DMS reaction: exactly 6 minutes</summary>
+        <p><b>Why.</b> This is the measurement. DMS marks the exposed A and C.</p>
+        <p><b>How it works.</b> The aim is fewer than one methyl group per RNA molecule on average, so that each mark reports on the untouched fold.</p>
+        <p><b>What goes wrong.</b> Too long: the first marks change the structure, and later marks report on a structure that DMS itself created. Too short: the signal sinks into the background error rate of sequencing, about 0.1 to 1%.</p></details>
+      <details><summary>6. Quench with BME</summary>
+        <p><b>Why.</b> The reaction must stop at the same moment in every tube.</p>
+        <p><b>How it works.</b> <button class="term">BME</button> reacts with DMS much faster than RNA does. It uses up the remaining DMS almost at once.</p>
+        <p><b>What goes wrong.</b> A late quench means a longer reaction in that tube, so its reactivities cannot be compared with the others.</p></details>
+      <details><summary>7. Purify the RNA on a column</summary>
+        <p><b>Why.</b> The tube now holds used DMS, BME, acid and a lot of salt. Each of these would stop the enzyme in the next step.</p>
+        <p><b>How it works.</b> Bind, wash, dry, release. In the binding liquid the RNA sticks to the material inside the column. The washes remove protein and salt. Water releases the RNA again.</p>
+        <p><b>What goes wrong.</b> Skipping the dry spin leaves ethanol in the sample, and ethanol blocks the enzymes that follow.</p></details>
+
+      <h3>Turn chemistry into DNA sequence</h3>
+      <details><summary>8. Reverse transcription, 2 hours at 57 °C</summary>
+        <p><b>Why.</b> The sequencer reads DNA, so the pattern of marks has to be copied into DNA.</p>
+        <p><b>How it works.</b> Most enzymes that copy RNA into DNA stop at a methylated base. Ours, called TGIRT, writes a wrong base there and keeps going. So one read carries all the marks of one RNA molecule. This is called <button class="term">mutational profiling</button>. The starting piece of DNA for this step carries the sample's <button class="term">barcode</button>.</p>
+        <p><b>What goes wrong.</b> Without the barcode, samples cannot be pooled for sequencing.</p></details>
+      <details><summary>9. Remove the RNA with sodium hydroxide at 90 °C</summary>
+        <p><b>Why.</b> After the copying step each <button class="term">cDNA</button> is stuck to its RNA. The RNA has to go before the PCR.</p>
+        <p><b>How it works.</b> RNA has one chemical group on each sugar that DNA lacks, an OH group. In sodium hydroxide this group cuts the RNA chain next to it. DNA has no such group, so the cDNA survives. An acid then neutralises the sodium hydroxide.</p>
+        <p><b>What goes wrong.</b> Leftover sodium hydroxide would stop the cDNA from binding to the next column and would harm the PCR.</p></details>
+      <details><summary>10. Purify the cDNA on a column</summary>
+        <p><b>Why.</b> To remove RNA pieces, the enzyme, the leftover barcoded DNA and salt.</p>
+        <p><b>How it works.</b> The same bind, wash, dry, release as in step 7.</p>
+        <p><b>What goes wrong.</b> Leftover barcoded DNA can still start copying in the PCR. After this step the sample is stable DNA, which makes it the best place to stop.</p></details>
+
+      <h3>Turn DNA into a sequencing library</h3>
+      <details><summary>11. PCR, 16 cycles</summary>
+        <p><b>Why.</b> To make enough double-stranded DNA and to add the adapters the sequencer needs. The product is 333 bp: 202 from the RNA plus 131 of adapter, barcode and other added sequence.</p>
+        <p><b>How it works.</b> The enzyme, called Q5, checks its own work, so it makes few mistakes.</p>
+        <p><b>What goes wrong.</b> Our signal is mutations, so a copying error looks exactly like a DMS mark. Too many cycles also make many copies of the same molecule (<button class="term" data-term="PCR duplicate">PCR duplicates</button>) and <button class="term" data-term="chimera">chimeras</button>, where a half-finished copy carries on along a different molecule and joins the two. So we use the fewest cycles that give a visible band.</p></details>
+      <details><summary>12. Gel, then cut out the band</summary>
+        <p><b>Why.</b> The PCR tube also holds short unwanted products.</p>
+        <p><b>How it works.</b> The gel separates DNA by size. We cut out only the 333 bp band, on a blue-light table.</p>
+        <p><b>What goes wrong.</b> Never use UV light on this DNA. UV damages DNA, and the damage shows up as false mutations. And do not leave a gel without current for more than 10 to 20 minutes, or the bands smear.</p></details>
+      <details><summary>13. Get the DNA out of the gel</summary>
+        <p><b>Why.</b> The gel selected the band, but the DNA is still inside a block of gel.</p>
+        <p><b>How it works.</b> A liquid melts the gel at 55 °C and lets the DNA bind to a column. Wash, dry, release.</p>
+        <p><b>What goes wrong.</b> Leftover gel in the sample disturbs the sequencing. Cut the smallest piece you can and mix while it melts: bits of undissolved gel block the column, which looks like a failed recovery.</p></details>
+      <details><summary>14. Measure the concentration and dilute</summary>
+        <p><b>Why.</b> The sequencer needs a known amount of each <button class="term">library</button>.</p>
+        <p><b>How it works.</b> A dye that only lights up on double-stranded DNA is added and its light is measured, on an instrument called a Qubit. Leftover single strands are not counted.</p>
+        <p><b>What goes wrong.</b> Too little DNA loaded means too few reads, and few reads make a noisy number.</p></details>
+
+      <div class="keep"><p>Fold, mark with DMS for exactly 6 minutes, stop, copy into DNA, then prepare that DNA for the sequencer. Once the marks are in DNA, the sample is safe.</p></div>
+
+      <h2>Habits that protect a run</h2>
+      <p>These are not steps. They apply all the way through, and most failed runs come from one of them.</p>
+      <details><summary>One barcode per tube, claimed before you start</summary>
+        <p><b>Why.</b> Samples are pooled for sequencing. The <button class="term">barcode</button> is the only thing that tells them apart afterwards.</p>
+        <p><b>How it works.</b> You claim free barcodes on the lab's shared barcode sheet and put your initials next to them before you start. The barcode goes onto each sample at reverse transcription, step 8.</p>
+        <p><b>What goes wrong.</b> Two tubes with the same barcode cannot be separated in the data. And from step 8 on, keep the tubes in order: a swap cannot be fixed afterwards.</p></details>
+      <details><summary>In a titration, the ligand goes in with the folding buffer</summary>
+        <p><b>Why.</b> The only difference between the tubes should be the amount of <button class="term">ligand</button>.</p>
+        <p><b>How it works.</b> The ligand is added with the folding buffer in step 3, so the RNA folds with the ligand present. Every tube has the same total volume: the ligand's volume is taken out of the buffer. One tube gets water in place of ligand. It is the zero point, with DMS but no ligand. DMS goes into all the tubes at the same moment with a multichannel pipette, and so does the quench.</p>
+        <p><b>What goes wrong.</b> Old ligand dilutions. Make them fresh for each run, keep them cold, and add them to the buffer only shortly before the RNA.</p></details>
+      <details><summary>RNA is easy to destroy</summary>
+        <p><b>Why.</b> Enzymes called <button class="term" data-term="RNase">RNases</button> cut RNA. They are on skin and on surfaces.</p>
+        <p><b>How it works.</b> Gloves, filter tips and a clean bench keep them out. Low-bind tubes matter as well, because dilute RNA or DNA sticks to ordinary plastic and is lost without any sign.</p>
+        <p><b>What goes wrong.</b> On a gel, a smear of short pieces where one band should be can mean that RNase got in.</p></details>
+      <details><summary>Enzymes: take them out last, never vortex</summary>
+        <p><b>Why.</b> An enzyme is a folded protein, and it unfolds easily.</p>
+        <p><b>How it works.</b> Make the rest of the mix first. Take the enzyme out of the freezer last, keep it cold on a cold block, and put it back at once. Mix by flicking the tube or pipetting gently.</p>
+        <p><b>What goes wrong.</b> Vortexing makes foam. Proteins unfold where water meets air, and foam is a great deal of that.</p></details>
+      <details><summary>Columns: water or Elution Buffer?</summary>
+        <p><b>Why.</b> What the RNA or DNA is released in has to suit the next step.</p>
+        <p><b>How it works.</b> Before an enzyme step we release in water, because Elution Buffer contains EDTA, which binds the magnesium that the enzyme needs. The last column is the other way round: that sample goes to the sequencer, and Elution Buffer protects stored DNA better than plain water does.</p>
+        <p><b>What goes wrong.</b> Two more column habits: never let the bottom of a column touch the liquid that ran through it, and do not stop part-way through the washes.</p></details>
+      <details><summary>A thermocycler that shows a warning</summary>
+        <p><b>Why.</b> A warning means the machine cannot promise that the block reaches or holds the set temperature.</p>
+        <p><b>How it works.</b> Use a different machine. If there is no other, stand and watch until the block reading reaches the set temperature before you walk away.</p>
+        <p><b>What goes wrong.</b> The screen can say "running" while the tube sits at room temperature. One transcription in the lab was lost this way.</p></details>
+      <details><summary>Waste and labels</summary>
+        <p><b>Why.</b> DMS and BME stay dangerous after the experiment, and an unlabelled tube is a lost sample.</p>
+        <p><b>How it works.</b> DMS and BME waste goes into the labelled waste container in the fume hood, never down the sink. That includes leftover DMS solution, the used tube strip, and the liquid that runs through the first RNA column. Label every tube on its side with what it is, the date and your initials, and enter it in the lab's sample sheet.</p>
+        <p><b>What goes wrong.</b> A tube in a shared freezer with no date is a tube nobody can trust three weeks later.</p></details>
+      <div class="keep"><p>As a beginner, do not plan many reactions for one day. Chemical mapping takes two days, and each day tends to run longer than planned.</p></div>
+
+      <h2>Check yourself</h2>
+      <p class="quiz-intro">Optional. Each answer comes with the reason, and nothing is saved.</p>
+      <div class="quiz" id="quiz"></div>
+
+      <nav id="next"></nav>
+    </article>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = H.$;
+
+  /* ---------- the whole route in plain words ----------
+     The letters are the loop of the hairpin used on this site (positions 5 to 10). */
+  var rna = ["A", "A", "C", "A", "U", "A"], dna = ["T", "T", "G", "T", "A", "T"], X0 = 70, DX = 40;
+  function row(letters, y, odd) {
+    return letters.map(function (c, i) {
+      var x = X0 + i * DX, o = i === 2 && odd;
+      return (o ? '<rect class="wrong" x="' + (x - 15) + '" y="' + (y - 21) + '" width="30" height="30" rx="7"/>' : "") + '<text x="' + x + '" y="' + y + '">' + (o ? odd : c) + "</text>";
+    }).join("");
+  }
+  function wave(y) { var d = "M50 " + y, i; for (i = 0; i < 8; i++) { d += "q15 " + (i % 2 ? 14 : -14) + " 30 0"; } return '<path class="ln" d="' + d + '"/>'; }
+  var HAIR = '<path class="ln" d="M150 182V104C118 84 122 34 170 34S222 84 190 104V182"/><path class="hb" d="M154 172H186M154 156H186M154 140H186M154 124H186M154 108H186"/>';
+  var story = [
+    { t: "We order DNA and join it", p: "We want to study one RNA, so we first need a DNA that carries its sequence. Long DNA is expensive to order, and short pieces are cheap. The short pieces overlap, and an enzyme joins them into one long DNA that carries our sequence.",
+      a: "Short pieces of DNA above, one long double-stranded DNA below",
+      s: '<path class="ln" d="M50 46H130M112 58H210M192 46H290"/><path class="soft" d="M170 80V108M162 100l8 9 8-9"/><path class="ln" d="M50 138H290M50 150H290"/><text class="lab" x="170" y="28">short pieces</text><text class="lab" x="170" y="180">one long DNA</text>' },
+    { t: "An enzyme copies the DNA into RNA", p: "Another enzyme moves along the DNA and builds an RNA with the same message. We keep the DNA in the freezer, so we can make more RNA later.",
+      a: "A double-stranded DNA above, a wavy single-stranded RNA below",
+      s: '<path class="ln" d="M50 46H290M50 58H290"/><path class="soft" d="M170 80V108M162 100l8 9 8-9"/>' + wave(142) + '<text class="lab" x="170" y="28">DNA, two strands</text><text class="lab" x="170" y="182">RNA, one strand</text>' },
+    { t: "The RNA folds", p: "We heat the RNA, cool it and add magnesium. The chain folds back on itself. Some bases are now paired, and some stay open.",
+      a: "An RNA folded into a hairpin, with a paired stem and an open loop",
+      s: HAIR + '<text class="lab l" x="232" y="66">open bases</text><text class="lab l" x="206" y="146">paired bases</text>' },
+    { t: "DMS marks the open bases", p: "We add a chemical called DMS for exactly six minutes. It puts a small mark on an A or a C that is open. It cannot reach the paired ones.",
+      a: "The same hairpin with yellow marks on the open loop",
+      s: HAIR + '<circle class="dot" cx="129" cy="62" r="8"/><circle class="dot" cx="170" cy="34" r="8"/><circle class="dot" cx="208" cy="54" r="8"/><text class="lab l" x="232" y="66">marks</text><text class="lab l" x="206" y="146">no marks</text>' },
+    { t: "The marks are written into DNA", p: "The sequencing machine reads DNA, so a third enzyme copies the RNA back into DNA. Where a base carries a mark, the enzyme writes a wrong letter. Here the C should give a G, but the copy has an A.",
+      a: "A row of RNA letters with a mark on the C, and below it the DNA copy with a wrong letter at that place",
+      s: '<text class="lab" x="170" y="26">RNA, with one mark</text>' + row(rna, 74) + '<circle class="dot" cx="150" cy="44" r="7"/><path class="hb" d="M70 88V116M110 88V116M190 88V116M230 88V116M270 88V116"/>' + row(dna, 142, "A") + '<text class="lab" x="170" y="184">DNA copy, with one wrong letter</text>' },
+    { t: "A machine reads the DNA, and we count", p: "The sequencer reads a very large number of these copies. At each position we count how many have a wrong letter. Here it is 2 of 5. Many wrong letters means the base was open. Very few means it was paired or covered.",
+      a: "Five DNA copies in rows. Two of the five have a wrong letter in the third column",
+      s: [0, 1, 2, 3, 4].map(function (k) { return row(dna, 36 + k * 31, k === 1 || k === 3 ? "A" : ""); }).join("") + '<text class="lab" x="150" y="192">2 of 5 are wrong here</text>' }
+  ];
+  var si = 0;
+  function showStory() {
+    var c = story[si];
+    $("story").innerHTML = c.s; $("story").setAttribute("aria-label", c.a);
+    $("storycount").textContent = "Step " + (si + 1) + " of " + story.length;
+    $("storyout").innerHTML = "<p><strong>" + c.t + ".</strong></p><p>" + c.p + "</p>";
+    $("storyback").disabled = si === 0;
+    $("storynext").textContent = si === story.length - 1 ? "Start again" : "Next";
+  }
+  $("storynext").addEventListener("click", function () { si = (si + 1) % story.length; showStory(); });
+  $("storyback").addEventListener("click", function () { if (si > 0) { si--; showStory(); } });
+  showStory();
+
+  /* ---------- put the stages in order ---------- */
+  var names = [
+    "Build the DNA template from short pieces",
+    "Copy the DNA into RNA",
+    "Mark the RNA with DMS and copy it back into DNA",
+    "Read the DNA on a sequencer",
+    "Count the mutations at each position"
+  ];
+  var state = [2, 4, 0, 3, 1], checkedOrder = false;
+  function drawOrder() {
+    var host = $("order"); host.innerHTML = "";
+    state.forEach(function (id, k) {
+      var li = H.h("li", {});
+      if (checkedOrder) { li.className = id === k ? "good" : "bad"; }
+      li.appendChild(H.h("span", {}, names[id] + (checkedOrder ? (id === k ? " (right place)" : " (wrong place)") : "")));
+      var up = H.h("button", { type: "button", "class": "mv", "aria-label": "Move up: " + names[id] }, H.ICON.up);
+      var dn = H.h("button", { type: "button", "class": "mv", "aria-label": "Move down: " + names[id] }, H.ICON.down);
+      up.disabled = k === 0; dn.disabled = k === state.length - 1;
+      up.addEventListener("click", function () { move(k, -1); });
+      dn.addEventListener("click", function () { move(k, 1); });
+      li.appendChild(up); li.appendChild(dn); host.appendChild(li);
+    });
+  }
+  function move(k, d) {
+    var t = state[k]; state[k] = state[k + d]; state[k + d] = t;
+    checkedOrder = false; drawOrder();
+    var btn = $("order").children[k + d].querySelectorAll("button")[d < 0 ? 0 : 1];
+    if (btn && !btn.disabled) { btn.focus(); } else { $("order").children[k + d].querySelectorAll("button")[d < 0 ? 1 : 0].focus(); }
+  }
+  $("ordercheck").addEventListener("click", function () {
+    checkedOrder = true; drawOrder();
+    var ok = state.filter(function (id, k) { return id === k; }).length;
+    $("orderout").innerHTML = ok === 5
+      ? "<p><strong>Correct.</strong> DNA is built, copied into RNA, marked and copied back into DNA, read, and counted.</p>"
+      : "<p><strong>" + ok + " of 5 in the right place.</strong> Hint: the company delivers DNA, the DMS needs RNA, and the sequencer needs DNA again. Move the lines with a dashed border and check again.</p>";
+  });
+  drawOrder();
+
+  /* ---------- the five stages ---------- */
+  var DS = '<svg viewBox="0 0 32 14" aria-hidden="true"><path d="M2 4h28M2 10h28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var SS = '<svg viewBox="0 0 32 14" aria-hidden="true"><path d="M2 7c4-7 6 7 10 0s6 7 10 0 6 7 8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var stages = [
+    { t: "Primer assembly", s: "build the DNA", inn: "6 short DNA pieces", out: "222 bp double-stranded DNA", mol: "DNA", time: "about 4 h 50",
+      what: "The short pieces overlap. A PCR joins and copies them into one full-length DNA with a T7 promoter at its start. We check the size on a gel, cut the band out and purify it.",
+      why: "DNA is the stable template. Make it once, keep it at −20 °C for months, and make RNA from it whenever needed." },
+    { t: "Transcription", s: "copy it into RNA", inn: "222 bp DNA", out: "202 nt RNA", mol: "RNA", time: "about 6 h",
+      what: "T7 RNA polymerase copies the DNA into RNA, 2 hours at 37 °C. DNase then removes the DNA template (15 minutes), and a column purifies the RNA. We check it on a gel.",
+      why: "The RNA is the molecule we study. It is fragile compared with DNA, so we keep it cold and measure its concentration again before using it." },
+    { t: "Chemical mapping", s: "mark it with DMS", inn: "202 nt RNA", out: "333 bp DNA library", mol: "DNA", time: "about 9 h, over two days",
+      what: "Fold the RNA. Add DMS for exactly 6 minutes, then stop the reaction. Copy the RNA into DNA, which writes a mutation at each marked base and adds a barcode for the sample. Remove the RNA, run a short PCR, purify on a gel and measure the concentration.",
+      why: "This is the experiment itself, and it is the stage the robot will take over. The second half of this page walks through it." },
+    { t: "Sequencing", s: "read the DNA", inn: "pooled libraries", out: "reads", mol: "data", time: "one run on an Illumina sequencer",
+      what: "Samples with different barcodes are pooled and sequenced together. The sequencer reads millions of DNA molecules and returns the sequence of each one.",
+      why: "Counting mutations needs many reads of every RNA. The barcodes let us separate the samples afterwards." },
+    { t: "Data processing", s: "count the mutations", inn: "reads", out: "a reactivity for every A and C", mol: "data", time: "on the computer",
+      what: "Reads are sorted by barcode and matched to their RNA. For each position we count the reads that cover it and the reads with a mutation there.",
+      why: "This turns the sequencer's output into the signal: high means exposed, low means paired or protected." }
+  ];
+  function chip(m) { return m === "data" ? '<span class="strand">data</span>' : '<span class="strand">' + (m === "RNA" ? SS : DS) + m + "</span>"; }
+  function showStage(i) {
+    var s = stages[i];
+    H.all("button", $("track")).forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+    $("stage").innerHTML = '<div class="io"><div><span class="k">In</span><span class="v">' + s.inn + '</span></div><div><span class="k">Out</span><span class="v">' + s.out + '</span></div><div><span class="k">Ends as</span>' + chip(s.mol) + '</div><div><span class="k">Takes</span><span>' + s.time + "</span></div></div>" +
+      "<div><p><strong>What happens.</strong> " + s.what + "</p><p><strong>Why.</strong> " + s.why + "</p></div>";
+  }
+  stages.forEach(function (s, i) {
+    var b = H.h("button", { type: "button", "aria-pressed": "false" }, '<span class="dot"></span><b>' + s.t + "</b><small>" + s.s + "</small>");
+    b.addEventListener("click", function () { showStage(i); });
+    $("track").appendChild(b);
+  });
+  showStage(0);
+
+  /* ---------- two days at the bench ---------- */
+  var blocks = [
+    { k: "A", d: 1, h: 33, w: 0, n: "Set up, claim a barcode, dilute the RNA and measure it again", why: "The RNA concentration must be right, because every later volume depends on it. A short heat-and-cool step follows. Its length is not in these numbers.", stop: "Not a stopping point." },
+    { k: "B", d: 1, h: 5, w: 30, n: "Add folding buffer and fold the RNA, 30 minutes at 25 °C", why: "The RNA must be in its folded shape before DMS is added. Otherwise we measure the wrong structure.", stop: "Do not leave it much longer than 30 minutes. Go on to DMS." },
+    { k: "C", d: 1, h: 10, w: 6, n: "DMS reaction, exactly 6 minutes, then quench with BME", why: "DMS marks the exposed A and C. BME destroys the remaining DMS and stops the reaction. The time must be the same for every sample.", stop: "Never stop here. Stopwatch in hand. Fume hood." },
+    { k: "D", d: 1, h: 53, w: 0, n: "Purify the RNA on a column and measure it", why: "Removes DMS, BME and salt, which would harm the next enzyme.", stop: "A short break is fine at 4 °C, but not overnight. RNA with DMS marks breaks down." },
+    { k: "E", d: 1, h: 52, w: 120, n: "Copy the RNA into DNA (2 hours at 57 °C), remove the RNA, purify the cDNA", why: "The enzyme copies the RNA into cDNA and writes a mutation at each marked base. The barcode is added here. Sodium hydroxide then destroys the RNA.", stop: "Best place to stop. cDNA at 4 °C is safe for days." },
+    { k: "F", d: 2, h: 15, w: 28, n: "Set up the PCR and run 16 cycles", why: "Makes enough double-stranded DNA to sequence and adds the ends the sequencer needs.", stop: "The PCR product can wait at 4 °C overnight." },
+    { k: "G", d: 2, h: 40, w: 60, n: "Gel: cast, load, run, cut out the band", why: "Separates the product of the right size from everything else.", stop: "Do not leave a gel without current for more than 10 to 20 minutes. The bands smear." },
+    { k: "H", d: 2, h: 20, w: 20, n: "Dissolve the gel slice and purify the DNA on a column", why: "Gets the DNA out of the gel into clean liquid.", stop: "Finish the column once you start it." },
+    { k: "I", d: 2, h: 45, w: 10, n: "Measure the concentration and dilute to the target", why: "The sequencer needs an exact amount of DNA from each sample.", stop: "Done. The library keeps for weeks." }
+  ];
+  function showBlock(idx) {
+    var b = blocks[idx];
+    H.all(".tl button").forEach(function (x) { x.setAttribute("aria-pressed", Number(x.getAttribute("data-b")) === idx ? "true" : "false"); });
+    $("tlout").innerHTML = "<p><strong>Block " + b.k + ": " + b.n + ".</strong> About " + b.h + " minutes hands-on" + (b.w ? ", " + b.w + " minutes waiting" : "") + ".</p><p><strong>Why.</strong> " + b.why + "</p><p><strong>Can I stop here?</strong> " + b.stop + "</p>";
+  }
+  blocks.forEach(function (b, idx) {
+    var host = $(b.d === 1 ? "tl1" : "tl2");
+    [["h", "hands-on"], ["w", "waiting"]].forEach(function (p) {
+      var mins = b[p[0]]; if (!mins) { return; }
+      var x = H.h("button", { type: "button", "class": p[0], "data-b": idx, "aria-pressed": "false", "aria-label": "Block " + b.k + ", " + mins + " minutes " + p[1], title: b.k + ": " + mins + " min " + p[1] }, b.k);
+      x.style.flex = mins + " 1 0";
+      x.addEventListener("click", function () { showBlock(idx); });
+      host.appendChild(x);
+    });
+  });
+
+  /* ---------- can you stop here? ---------- */
+  var moments = [
+    { q: "The DMS has been in the tube for 3 minutes. Your phone rings.", r: "go", why: "The reaction runs exactly 6 minutes and is then quenched. Nothing interrupts it." },
+    { q: "The cDNA has come off its column. It is 5 pm.", r: "night", why: "The marks are now written into DNA, and DNA is stable. Store at 4 °C. This is the best place to stop." },
+    { q: "The RNA has come off its column after the quench. You are hungry.", r: "short", why: "A short break at 4 °C is fine. Overnight is not: RNA that carries DMS marks breaks down." },
+    { q: "The RNA has been folding for 30 minutes. A labmate asks for an hour of help.", r: "go", why: "Much longer is not dangerous, but the RNA is then no longer in the condition you report. Add the DMS now." },
+    { q: "The PCR has finished and the machine is holding the tubes at 4 °C.", r: "night", why: "The product is double-stranded DNA. It can wait overnight." },
+    { q: "The gel has finished running. The band has not been cut out yet.", r: "go", why: "In a gel without current the DNA spreads and the band smears. Cut it out promptly." }
+  ];
+  var label = { go: "Keep going", short: "Short break only", night: "Safe overnight" };
+  var mi = 0;
+  function showMoment() {
+    $("stopq").textContent = "Moment " + (mi + 1) + " of " + moments.length + ". " + moments[mi].q;
+    H.all("button", $("stopbtns")).forEach(function (b) { b.disabled = false; b.setAttribute("aria-pressed", "false"); b.classList.remove("good", "bad"); });
+    $("stopnext").disabled = true;
+  }
+  H.all("button", $("stopbtns")).forEach(function (b) {
+    b.addEventListener("click", function () {
+      var m = moments[mi], ok = b.getAttribute("data-s") === m.r;
+      H.all("button", $("stopbtns")).forEach(function (x) { x.disabled = true; if (x.getAttribute("data-s") === m.r) { x.classList.add("good"); } });
+      b.setAttribute("aria-pressed", "true");
+      if (!ok) { b.classList.add("bad"); }
+      $("stopout").innerHTML = "<p><strong>" + (ok ? "Correct." : "Not quite. The answer is: " + label[m.r] + ".") + "</strong> " + m.why + "</p>";
+      $("stopnext").disabled = false;
+      $("stopnext").textContent = mi === moments.length - 1 ? "Start again" : "Next moment";
+    });
+  });
+  $("stopnext").addEventListener("click", function () {
+    if (mi === moments.length - 1) { mi = 0; $("stopout").innerHTML = "<p>Six moments. Pick one answer for each.</p>"; }
+    else { mi++; $("stopout").innerHTML = "<p>Pick one answer.</p>"; }
+    showMoment();
+  });
+  showMoment();
+
+  H.quiz("quiz", [
+    { q: "Why do we build DNA first, if the experiment is about RNA?", r: 0, a: [
+      ["DNA is stable and cheap to build, and RNA can be copied from it whenever needed", "The DNA is the template we keep. The RNA is made fresh from it."],
+      ["DMS only reacts with DNA", "DMS is used on the RNA, during chemical mapping."],
+      ["The sequencer needs the first DNA", "The sequencer reads the DNA made at the end of chemical mapping, not the template from primer assembly."]] },
+    { q: "Several samples are sequenced together in one run. What lets us separate them afterwards?", r: 1, a: [
+      ["Their different lengths", "All samples of one RNA have the same length."],
+      ["A barcode added to each sample", "Each sample gets its own short known sequence when the RNA is copied into DNA."],
+      ["The T7 promoter", "The promoter is only the start signal for making RNA. It is the same in every sample and is not even part of the RNA."]] },
+    { q: "Why is the DMS reaction exactly 6 minutes in every tube?", r: 0, a: [
+      ["So that every tube gets the same dose and each RNA molecule gets less than one mark on average", "Too long and marks change the structure. Different times make tubes impossible to compare."],
+      ["Because DMS stops working after 6 minutes", "DMS keeps reacting until the quench destroys it."],
+      ["Because the RNA unfolds after 6 minutes", "The RNA stays folded. The limit is about the number of marks per molecule."]] },
+    { q: "Where is the best place to stop chemical mapping overnight?", r: 0, a: [
+      ["After the cDNA column", "The result is in DNA by then, and DNA is stable."],
+      ["Right after the DMS quench", "At that point the sample is RNA with DMS marks, which breaks down."],
+      ["While the gel is running", "A gel cannot be left. The bands smear without current, and with current the DNA runs off the end."]] }
+  ]);
+})();
+</script>
+</body>
+</html>

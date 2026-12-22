@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People · Yesselman Lab RNA Mapping Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem("guide_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+</head>
+<body data-page="people">
+<div id="mast"></div>
+<main id="main">
+  <div class="night head-band">
+  <header class="page-head">
+    <div>
+    <h1>Who will I be working with?</h1>
+    <p class="lede">A small lab where everyone works on RNA, each from a different side. Here is who is who, and what to ask them about.</p>
+    </div>
+    <div class="head-art" id="headart"></div>
+  </header>
+  </div>
+  <div class="page-body">
+    <nav class="rail" id="rail"></nav>
+    <article class="prose">
+
+      <h2>Head of the lab</h2>
+      <ul class="people pi" id="head"></ul>
+
+      <h2>The people you will work with</h2>
+      <ul class="people" id="project"></ul>
+
+      <h2>The rest of the lab</h2>
+      <p>You will see them at the bench and at group meeting. Say hello, and ask what they are working on. People here like that question.</p>
+      <ul class="people" id="lab"></ul>
+
+      <div class="keep"><p>Not sure who to ask? Start with Justin.</p></div>
+
+      <nav id="next"></nav>
+    </article>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* To change a person, edit their line here.
+     To add a photo: put a square .jpg in photos/people/ and write its name after "photo:".
+     With no photo, the page shows the initials.
+     To link a person's own website, add site: "https://..." and siteName: "...". */
+  var head = [
+    { name: "Dr. Joe Yesselman", ini: "JY", photo: "joe.jpg", role: "Principal investigator (PI)",
+      text: "Leads the lab and decides where the projects go. You will meet before you officially join, and Dr. Yesselman signs your research contract. Day to day, you work with Justin." }
+  ];
+  var project = [
+    { name: "Justin Leong", ini: "JL", photo: "justin.jpg", role: "First-year PhD student, Chemistry",
+      text: "21, from Malaysia. Went to community college in San Jose, California, then UC Davis, then came to Nebraska. Works on telling which small molecules really bind an RNA, and leads the robot project, which moves the bench work to the robot.",
+      ask: "anything. Justin is your first person to go to.",
+      site: "https://justinleongzh-dms.github.io", siteName: "Justin's website" },
+    { name: "Abd Allah Al-Yaseen", ini: "AA", photo: "", role: "Undergraduate, senior, Biochemistry",
+      text: "Helps run the sessions at the robot: the test runs and the positions on the deck.",
+      ask: "how a robot run is set up, and what happened in the last one." }
+  ];
+  var lab = [
+    { name: "Dr. Sanduni Deenalattha", ini: "SD", photo: "sanduni.jpg", role: "Just finished a PhD in the lab",
+      text: "From Sri Lanka. Studies what chemical probing can tell us about the 3D shape of RNA. Loves cooking, and knows almost every restaurant in Lincoln.", ask: "where to eat." },
+    { name: "Sakshi Jain", ini: "SJ", photo: "sakshi.jpg", role: "PhD candidate",
+      text: "From Delhi, India. Uses chemical probing to measure how stable RNA structures are. Can do a headstand and a handstand." },
+    { name: "Danushi Pathirage", ini: "DP", photo: "danushi.jpg", role: "PhD candidate",
+      text: "Studies a riboswitch: an RNA that changes when a small molecule binds to it.", ask: "chemical mapping by hand." },
+    { name: "Nusfa Mohamed Lafir", ini: "NL", photo: "nusfa.jpg", role: "PhD candidate",
+      text: "Puts the lab's samples together for the sequencing runs.", ask: "how a sample gets onto the sequencer." },
+    { name: "Deepadul Perera (Deep)", ini: "DP", photo: "deep.jpg", role: "PhD student",
+      text: "Uses chemical mapping to measure how tightly proteins bind to RNA.", ask: "how proteins bind RNA." },
+    { name: "Kamshinen Dewan", ini: "KD", photo: "kamshinen.jpg", role: "PhD student",
+      text: "From Jos, Nigeria. Writes software that makes 3D structures of RNA more reliable. A self-taught programmer who wants to visit nearly every country in the world.", ask: "code." },
+    { name: "Ben Laws", ini: "BL", photo: "ben.jpg", role: "Research member",
+      text: "Processes the lab's sequencing data, from raw reads to numbers, and works with the lab's robots. Also an absolute vibe.", ask: "where the data of an old run are." },
+    { name: "Yikey", ini: "Y", photo: "yikey.jpg", role: "First-year PhD student", 
+      text: "Works with EDC, a chemical that marks open G and U, the two bases our DMS method does not measure. Now in the Eichhorn lab, doing protein work. The tea master of our lab.", ask: "EDC, and which tea to drink." }
+  ];
+  function card(p) {
+    return '<li><div class="face">' + (p.photo ? '<img src="photos/people/' + p.photo + '" alt="' + p.name + '" width="640" height="640" loading="lazy">' : '<span aria-hidden="true">' + p.ini + "</span>") + "</div>" +
+      "<div><h3>" + p.name + '</h3><p class="role">' + p.role + "</p><p>" + p.text + "</p>" + (p.ask ? "<p><strong>Ask about:</strong> " + p.ask + "</p>" : "") +
+      (p.site ? '<p><a class="lablink" href="' + p.site + '" target="_blank" rel="noopener">' + p.siteName + H.ICON.out + "</a></p>" : "") + "</div></li>";
+  }
+  H.$("head").innerHTML = head.map(card).join("");
+  H.$("project").innerHTML = project.map(card).join("");
+  H.$("lab").innerHTML = lab.map(card).join("");
+})();
+</script>
+</body>
+</html>

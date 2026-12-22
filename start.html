@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starting in the lab · Yesselman Lab RNA Mapping Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem("guide_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+</head>
+<body data-page="start">
+<div id="mast"></div>
+<main id="main">
+  <div class="night head-band">
+  <header class="page-head">
+    <div>
+    <h1>What happens before my first day at the bench?</h1>
+    <p class="lede">Some paperwork, some safety training, and a first look at the work. This page is the list, and the way of thinking we will ask of you from day one.</p>
+    </div>
+    <div class="head-art" id="headart"></div>
+  </header>
+  </div>
+  <div class="page-body">
+    <nav class="rail" id="rail"></nav>
+    <article class="prose">
+
+      <h2>Why this work matters</h2>
+      <p>Most medicines today work by binding to a protein. RNA folds into shapes with pockets too, so in principle a small molecule could bind an RNA and change what it does. That would open a large set of targets that medicines do not reach today.</p>
+      <p>To design such a molecule, we first need to be able to tell <strong>which small molecules bind which RNA shapes, and how tightly</strong>. Today there is no fast and reliable way to measure that for many RNAs at once. Building one is what this project is about.</p>
+      <p>Your part is real. A measurement is only as good as the tube it came from, so careful and repeatable work at the bench and at the robot decides whether the numbers can be trusted.</p>
+
+      <h2>The whole story in six lines</h2>
+      <ol>
+        <li>An RNA is a chain of four bases that folds back and pairs with itself.</li>
+        <li>DMS marks the A and C that are not paired.</li>
+        <li>A copying enzyme writes each mark into DNA as a mutation.</li>
+        <li>A sequencer reads the DNA, and we count: mutated reads ÷ covering reads.</li>
+        <li>With a series of ligand concentrations, the change in reactivity gives the K<sub>d</sub>.</li>
+        <li>All of this only works if every tube is treated the same way, which is the reason for the robot.</li>
+      </ol>
+      <p>If one of these lines is not clear yet, its page is <a href="basics.html">Basics</a> for lines 1 and 2, <a href="workflow.html">The workflow</a> for line 3, <a href="data.html">Reading the data</a> for lines 4 and 5, and <a href="robot.html">The robot</a> for line 6.</p>
+
+      <h2>Four questions for every step</h2>
+      <p>In this lab, people will ask you these about any step you do. They are the best way to learn a protocol, and the pages of this guide are written to answer them.</p>
+      <ol>
+        <li><strong>Why</strong> is this step happening? What does it achieve?</li>
+        <li><strong>How does it work?</strong> What is going on physically or chemically?</li>
+        <li><strong>What fails</strong> if I skip it or get it wrong?</li>
+        <li><strong>Is there another way</strong> to do it, and why did we choose this way?</li>
+      </ol>
+
+      <h2>Before you start in the lab</h2>
+      <p>These have to be done before any lab work. Tick them off as you go. Your ticks are saved on this computer only.</p>
+      <p class="small">Justin goes through this list with you in your first week. The official versions are on the CHEM 398 forms.</p>
+      <div class="check" id="checklist"></div>
+
+      <h2>Your first weeks</h2>
+      <p class="small">The exact plan depends on where the robot project stands when you join. Justin sets it with you.</p>
+      <ul>
+        <li><strong>See the bench work.</strong> Watch one chemical mapping experiment by hand, with <a href="workflow.html">the two bench days</a> open next to you.</li>
+        <li><strong>See the robot.</strong> A tour of the robot room, then watch a water run and follow it on <a href="robot.html">the deck photo</a>.</li>
+        <li><strong>Read the status.</strong> Open STATUS.md in the robot repository. It says where the project stands and what is next.</li>
+        <li><strong>Have a first session with Claude Code,</strong> with Justin next to you. <a href="claude.html">Working with Claude</a> shows what to expect.</li>
+        <li><strong>Ask the four questions</strong> about every step you see.</li>
+      </ul>
+
+      <h2>Who to ask</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Who</th><th>Ask about</th></tr></thead>
+          <tbody>
+            <tr><td>Justin Leong, PhD student</td><td>The project, your plan for the week, safety, and anything you are unsure about. If in doubt, ask Justin.</td></tr>
+            <tr><td>The person working at the robot with you</td><td>How a run is set up, and what the robot did last time.</td></tr>
+            <tr><td>Dr. Joe Yesselman, the head of the lab</td><td>The lab as a whole, your research contract, and where the project is going.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Faces, and what each person works on, are on <a href="people.html">People</a>.</p>
+      <p>No question is too small. A two-minute question is always cheaper than a lost sample or a damaged pipette.</p>
+      <div class="keep"><p>When unsure, stop and ask. Stopping is never the wrong call.</p></div>
+
+      <nav id="next"></nav>
+    </article>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var items = [
+    "Meet Dr. Yesselman before you officially join.",
+    "CHEM 398 Undergraduate Research Contract Form: fill it in with Justin. Dr. Yesselman signs it.",
+    "EHS online training: Core Injury and Illness Prevention Plan (IIPP).",
+    "EHS online training: Core Emergency Preparedness.",
+    "EHS online training: Fire Extinguisher.",
+    "EHS online training: Chemical Safety (4 modules).",
+    "EHS online training: Personal Protective Equipment (PPE).",
+    "Chemistry department Safety Assessment for people doing research (must be passed at 100%).",
+    "Read the department Chemical Safety and Hygiene Plan and the hazardous-chemical training slides.",
+    "Download your EHS Training History PDF and send it to the people named on the form.",
+    "Hand in the contract form, the Safety Assessment Form and the EHS receipts to get your permission code.",
+    "Read Basics, The workflow, Reading the data and The robot in this guide.",
+    "Get access to the robot repository on GitHub (ask Justin).",
+    "Tour of the robot room: where the E-stop is, how the Flex is switched on and off."
+  ];
+  var KEY = "handbook_start_checklist_v1", saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
+  items.forEach(function (t, i) {
+    var l = document.createElement("label"), c = document.createElement("input"), sp = document.createElement("span");
+    c.type = "checkbox"; c.checked = !!saved[i]; sp.textContent = t;
+    c.addEventListener("change", function () {
+      saved[i] = c.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* private window: ticks are simply not kept */ }
+    });
+    l.appendChild(c); l.appendChild(sp); H.$("checklist").appendChild(l);
+  });
+})();
+</script>
+</body>
+</html>

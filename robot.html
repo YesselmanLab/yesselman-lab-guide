@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The robot · Yesselman Lab RNA Mapping Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem("guide_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+</head>
+<body data-page="robot">
+<div id="mast"></div>
+<main id="main">
+  <div class="night head-band">
+  <header class="page-head">
+    <div>
+    <h1>Can a robot do this as well as a careful person?</h1>
+    <p class="lede">The lab has a pipetting robot, an Opentrons Flex, and a full protocol written for it. Before any real sample goes on, we test it step by step with water, until we can trust its data as much as data made by hand.</p>
+    </div>
+    <div class="head-art" id="headart"></div>
+  </header>
+  </div>
+  <div class="page-body">
+    <nav class="rail" id="rail"></nav>
+    <article class="prose">
+
+      <h2>Meet the Flex</h2>
+      <p>The Flex is a box with a clear door, a work surface inside, and an arm that moves above it. It is driven from the touchscreen on its right side. Protocols are Python scripts, sent to it from a laptop.</p>
+      <figure class="fig">
+        <div class="photo"><img src="photos/flex_front.jpg" alt="The Opentrons Flex seen from the front: a black frame with a clear door, a touchscreen at the right, and tip racks and plates on the deck inside." width="1600" height="1200"></div>
+        <figcaption>The Flex from the front. The touchscreen is at the right. The red button in a yellow housing on the bench, lower right, is the emergency stop.</figcaption>
+      </figure>
+
+      <h2>The deck</h2>
+      <p>The <button class="term">deck</button> is the work surface. It is a grid of slots. Rows run from A at the back to D at the front. Columns run from 1 at the left to 3. A fourth column on the right, outside this photo, is used for parking. Everything that holds liquid or tips is called <button class="term">labware</button>.</p>
+
+      <figure class="fig">
+        <div class="fig-body">
+          <div class="controls">
+            <div class="seg" id="deckseg" role="group" aria-label="What to do with the deck photo">
+              <button data-v="look" aria-pressed="true">Look around</button>
+              <button data-v="test" aria-pressed="false">Test yourself</button>
+            </div>
+          </div>
+          <div class="fig-cols lean-right">
+            <div class="deckphoto" id="deck" role="group" aria-label="Deck slots">
+              <img src="photos/flex_deck_from_above.jpg" alt="The deck of the Flex seen from above, set up for the chemical mapping protocol." width="1600" height="1200">
+            </div>
+            <div>
+              <p class="task" id="deckq" hidden></p>
+              <div class="readout" id="deckout" aria-live="polite" style="min-height:9rem"><p>Click a slot in the photo to see what sits there and what it is for.</p></div>
+              <div class="controls below"><button class="btn primary" id="decknext" type="button" hidden disabled>Next</button></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Our Flex from above, set up for the chemical mapping protocol in December 2026. The yellow racks hold 200 µL tips and the magenta racks hold 50 µL tips.</figcaption>
+      </figure>
+
+      <h2>The arm and its tools</h2>
+      <p>The arm above the deck carries three tools: an 8-channel 50 µL pipette, an 8-channel 1000 µL pipette, and a <button class="term">gripper</button> that moves plates. An <button class="term">8-channel pipette</button> fills one column of a 96-well plate, 8 wells, in one move.</p>
+      <figure class="fig">
+        <div class="photo"><img src="photos/flex_pipettes.jpg" alt="The two 8-channel pipettes on the arm of the Flex, labelled 1000 microlitre and 50 microlitre." width="1600" height="1200" loading="lazy"></div>
+        <figcaption>The two 8-channel pipettes on the arm, seen from below the gantry.</figcaption>
+      </figure>
+      <h3>Three things to recognise</h3>
+      <div class="gallery wide">
+        <figure><img src="photos/flex_estop.jpg" alt="The bench to the right of the Flex, with a red button in a yellow housing." width="900" height="675" loading="lazy"><figcaption><b>The emergency stop</b>The red button on the bench beside the Flex. It stops the arm at once.</figcaption></figure>
+        <figure><img src="photos/flex_calibration_probe.jpg" alt="A short black and silver metal pin lying on a white surface." width="1600" height="1200" loading="lazy"><figcaption><b>The calibration probe</b>A short metal pin. It goes on a pipette for the Labware Position Check.</figcaption></figure>
+        <figure><img src="photos/flex_probe_on_holder.jpg" alt="The metal pin held on a magnetic holder on the side of the Flex, under a label that reads calibration probe." width="1600" height="1200" loading="lazy"><figcaption><b>Where the probe lives</b>On its magnetic holder on the side of the Flex. It goes back there after every check.</figcaption></figure>
+      </div>
+
+      <h2>What the robot protocol does</h2>
+      <p>The protocol has five steps, and each can be switched on or off:</p>
+      <ol>
+        <li><strong>RNA modification:</strong> add DMS, wait, quench.</li>
+        <li><strong>RNA purification</strong> with magnetic beads.</li>
+        <li><strong>Reverse transcription</strong> in the thermocycler.</li>
+        <li><strong>cDNA purification</strong> with magnetic beads.</li>
+        <li><strong>PCR:</strong> the set-up, and the cycling in the thermocycler.</li>
+      </ol>
+      <p>This is the middle of the <a href="workflow.html">bench days</a>, from the DMS reaction to the PCR. Making the ligand dilutions and folding the RNA are not on the robot yet.</p>
+      <h3>What you still do by hand</h3>
+      <p>The robot does not run alone.</p>
+      <ul>
+        <li><strong>Before the run:</strong> fold the RNA, and load the deck with the reagents, plates and full racks of tips.</li>
+        <li><strong>First pause:</strong> the robot stops after it has added the barcode primers. You add the reverse transcription mix, with its enzyme, to the plate in the thermocycler. Then you press Resume.</li>
+        <li><strong>Second pause:</strong> it stops again before the PCR. You add the PCR master mix and press Resume.</li>
+        <li><strong>If the lights flash:</strong> a pipette has run out of tips, or the tip waste is full. Replace the tips or empty the waste, seat everything properly, then resume.</li>
+        <li><strong>After the run:</strong> the gel, getting the DNA out of the gel, and measuring the concentration.</li>
+      </ul>
+      <p>Have your mix ready before each pause, so the plate does not sit waiting. And expect differences: the robot's protocol does not yet match the bench protocol in every detail. Finding and settling those differences is part of the project.</p>
+      <p>Two things are different from the bench. <strong>Timing:</strong> the robot pipettes one column of the plate after another, so it has to plan the quench so that every column gets the same six minutes of DMS. <strong>Purification:</strong> by hand we use spin columns. The robot has no centrifuge, so it uses <button class="term">magnetic beads</button>. Step through the figure to see how.</p>
+
+      <figure class="fig">
+        <div class="fig-body">
+          <div class="walk">
+            <ol id="beadbtns" aria-label="Steps of a bead clean-up"></ol>
+            <div>
+              <svg id="bead" role="img" aria-label="One well of a plate during a magnetic bead clean-up"></svg>
+              <div class="readout" id="beadout" aria-live="polite" style="min-height:6.5rem"></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>A magnetic bead clean-up, drawn for one well. Brown dots are beads. Wavy lines are RNA or DNA. This is the general principle, not the exact volumes and times.</figcaption>
+      </figure>
+
+      <h2>How we get to data we can trust</h2>
+      <ol>
+        <li><strong><button class="term">Labware Position Check</button>.</strong> The robot learns exactly where each plate and tip rack sits.</li>
+        <li><strong>Simulation.</strong> Every new version of the script is run on a computer first, with no robot attached. This catches many mistakes before anything moves.</li>
+        <li><strong>Water runs.</strong> Each of the five steps is run with water only, one at a time, and filmed.</li>
+        <li><strong>Weighing test.</strong> The robot dispenses water onto a balance. 1 µL of water weighs about 1 mg, so the weight shows whether the volume is right.</li>
+        <li><strong>Robot against hand.</strong> The same samples are made by the robot and by hand on the same day and sequenced together. The robot passes if its results match the hand results.</li>
+      </ol>
+      <p>As of December 2026, the first step has run with water from start to end. The other four come next.</p>
+
+      <div class="safety">
+        <h3>Robot safety rules</h3>
+        <ul>
+          <li><strong>Water only for now.</strong> No real reagent goes on the robot until Justin says so. That includes ethanol.</li>
+          <li><strong>Every run:</strong> one step at a time, filmed, and someone standing at the <button class="term">E-stop</button>.</li>
+          <li><strong>The first run of each step</strong> uses <button class="term">Testing Mode</button>, with only that one step switched on.</li>
+          <li><strong>Hands out and stand back</strong> whenever the arm or the gripper moves. Touch the deck only at a pause. The robot moves the plates on and off the magnet itself.</li>
+          <li><strong>To leave a set-up screen</strong> without starting anything, press the red ✕, never the grey ▶.</li>
+          <li><strong>The E-stop is for emergencies:</strong> press it if anything is about to collide. It is not for cancelling a normal step.</li>
+          <li><strong>If something breaks, jams or collides,</strong> or the screen shows an error you cannot explain: stop and message Justin. Never force a part.</li>
+          <li><strong>Leave it as you found it.</strong> Photograph the deck from above before and after. Put the labware back the same way.</li>
+          <li><strong>Do not accept software updates</strong> on the robot or in the Opentrons App. The script was tested on the version that is installed.</li>
+          <li><strong>When real reagents come:</strong> DMS and BME are only ever made up in the fume hood, and the robot's door stays closed during the run.</li>
+          <li><strong>As a newcomer</strong> you work one step at a time, from a short written page for that visit (the goal, the numbered steps, what to photograph, what to record), and you ask Justin before your first water run.</li>
+          <li><strong>Unsure? Stop and ask.</strong> Stopping is never the wrong call.</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Switching the Flex on and off</summary>
+        <p>The power switch is on the back left of the robot. Switch on the thermocycler's power supply as well, the silver box beside the robot, or the robot will not find its thermocycler. Switch the robot off when you leave.</p>
+        <p>The E-stop may already be pressed when you arrive. Twist it clockwise to release it, then let the robot find its start position with your hands out.</p>
+      </details>
+      <details>
+        <summary>Where the robot work is kept</summary>
+        <p>Everything is in one private GitHub <button class="term">repository</button> of the lab: the scripts, the photos, and a page for every visit to the robot. One file, STATUS.md, always says where the project stands and what is next. <a href="claude.html">Working with Claude</a> shows how we use it.</p>
+      </details>
+      <details>
+        <summary>Rules for the scripts</summary>
+        <p>A protocol is a Python script, and a small change can move the arm somewhere new. So:</p>
+        <ul>
+          <li><strong>Never change a script that has already run on the robot.</strong> Copy it to a new file with a new version number and the date in its name, and list the changes at the top.</li>
+          <li><strong>Simulate before anything goes on the robot,</strong> and keep the output.</li>
+          <li><strong>Before real reagents,</strong> Justin reviews the version that will be used.</li>
+        </ul>
+      </details>
+
+      <div class="keep"><p>Nothing real goes on the robot until the water runs, the weighing test and the robot-against-hand test have passed.</p></div>
+
+      <h2>Check yourself</h2>
+      <p class="quiz-intro">Optional. Each answer comes with the reason, and nothing is saved.</p>
+      <div class="quiz" id="quiz"></div>
+
+      <nav id="next"></nav>
+    </article>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = H.$, el = H.el;
+
+  /* ---------- the deck, on the real photo ----------
+     box: left, top, width, height in % of the photo. Change these if the photo is replaced. */
+  var slots = [
+    { id: "A1", name: "A1 + B1", box: [18.5, 20.5, 23, 32], t: "<strong>Thermocycler.</strong> It covers two slots and holds a 96-well PCR plate. It heats and cools the plate under a closed lid. The reverse transcription and the heat steps happen here." },
+    { id: "A2", name: "A2", box: [42.6, 13.5, 18.4, 19], t: "<strong>Filter tip rack, 200 µL</strong> (second rack). These tips go on the 1000 µL 8-channel pipette." },
+    { id: "B2", name: "B2", box: [42.6, 33.2, 18.4, 18.2], t: "<strong>Filter tip rack, 200 µL</strong> (first rack). A filter in each tip stops liquid and vapour from reaching the inside of the pipette." },
+    { id: "A3", name: "A3", box: [62.6, 15, 20.6, 18], t: "<strong>Filter tip rack, 50 µL</strong> (second rack). These tips go on the 50 µL 8-channel pipette." },
+    { id: "B3", name: "B3", box: [62.6, 33.8, 21.4, 17.6], t: "<strong>Filter tip rack, 50 µL</strong> (first rack)." },
+    { id: "C1", name: "C1", box: [15, 52.8, 26.4, 17.4], t: "<strong>Temperature Module</strong> with a deep-well plate on top. The module holds its reagents at a set temperature." },
+    { id: "C2", name: "C2", box: [42.4, 53.2, 17.6, 16.8], t: "<strong>Aluminium block for PCR strips.</strong> It holds strips of 8 small tubes. The script calls it the collection plate." },
+    { id: "C3", name: "C3", box: [60.9, 53.2, 17.6, 16.8], t: "<strong>Liquid waste reservoir</strong>, one large well. During the bead steps the gripper parks it in column 4 and brings the plate from the magnet here." },
+    { id: "D1", name: "D1", box: [20, 70.6, 21.4, 19.6], t: "<strong>Deep-well reagent plate.</strong> It holds reagents at room temperature, for example the DMS solution and the ethanol for the bead washes." },
+    { id: "D2", name: "D2", box: [42.2, 72.6, 17.8, 19.4], t: "<strong>Magnetic Block</strong> with a PCR plate. The magnet pulls the magnetic beads to the wall of each well, so the liquid can be removed while the RNA or DNA stays on the beads." },
+    { id: "D3", name: "D3", box: [60.6, 71, 34, 29], t: "<strong>Waste chute.</strong> Used tips are dropped here and fall into a bin under the deck." }
+  ];
+  var asks = [
+    { q: "Used tips are dropped here.", a: ["D3"], why: "D3 is the waste chute." },
+    { q: "A magnet under this slot holds the beads.", a: ["D2"], why: "D2 is the Magnetic Block." },
+    { q: "The plate is heated and cooled under a lid here.", a: ["A1"], why: "The thermocycler covers A1 and B1." },
+    { q: "Reagents are held at a set temperature here.", a: ["C1"], why: "C1 is the Temperature Module." },
+    { q: "Liquid waste is collected here at the start of a run.", a: ["C3"], why: "C3 holds the waste reservoir." },
+    { q: "The reagent plate at room temperature sits here.", a: ["D1"], why: "D1 holds the deep-well reagent plate." },
+    { q: "A rack of 50 µL filter tips sits here.", a: ["B3", "A3"], why: "The 50 µL racks are in B3 and A3, the right-hand column." },
+    { q: "Strips of 8 small tubes sit in an aluminium block here.", a: ["C2"], why: "C2 holds the aluminium block for PCR strips." }
+  ];
+  var mode = "look", ai = 0, locked = false, btns = {};
+  function resetBtns() { slots.forEach(function (s) { btns[s.id].className = ""; btns[s.id].setAttribute("aria-pressed", "false"); }); }
+  function showAsk() {
+    locked = false; resetBtns();
+    $("deckq").textContent = "Question " + (ai + 1) + " of " + asks.length + ". " + asks[ai].q;
+    $("deckout").innerHTML = "<p>Click the slot you think is right.</p>";
+    $("decknext").disabled = true;
+  }
+  slots.forEach(function (s) {
+    var b = H.h("button", { type: "button", "aria-pressed": "false", "aria-label": "Slot " + s.name }, "<span>" + s.name + "</span>");
+    b.style.left = s.box[0] + "%"; b.style.top = s.box[1] + "%"; b.style.width = s.box[2] + "%"; b.style.height = s.box[3] + "%";
+    b.addEventListener("click", function () {
+      if (mode === "look") {
+        resetBtns(); b.setAttribute("aria-pressed", "true");
+        $("deckout").innerHTML = "<p><strong>Slot " + s.name + ".</strong> " + s.t + "</p>";
+        return;
+      }
+      if (locked) { return; }
+      locked = true;
+      var A = asks[ai], ok = A.a.indexOf(s.id) >= 0, last = ai === asks.length - 1;
+      if (ok) { b.className = "good"; }
+      else { b.className = "bad"; A.a.forEach(function (id) { btns[id].className = "good"; }); }
+      $("deckout").innerHTML = "<p><strong>" + (ok ? "Correct." : "Not quite.") + "</strong> " + A.why + (ok ? "" : " The right slot has the solid green border.") + "</p>";
+      $("decknext").disabled = false; $("decknext").textContent = last ? "Start again" : "Next";
+    });
+    btns[s.id] = b; $("deck").appendChild(b);
+  });
+  $("decknext").addEventListener("click", function () { ai = ai === asks.length - 1 ? 0 : ai + 1; showAsk(); });
+  H.seg($("deckseg"), function (v) {
+    mode = v; resetBtns();
+    $("deckq").hidden = v === "look"; $("decknext").hidden = v === "look";
+    if (v === "look") { $("deckout").innerHTML = "<p>Click a slot in the photo to see what sits there and what it is for.</p>"; }
+    else { ai = 0; showAsk(); }
+  });
+
+  /* ---------- magnetic beads ---------- */
+  var steps = [
+    { n: "Bind", liq: "#dce5f7", mag: false, on: true, t: "<p><strong>Bind.</strong> Beads are mixed into the sample. The RNA or DNA sticks to the beads. Salts, enzymes and leftover chemicals stay in the liquid.</p>" },
+    { n: "Magnet", liq: "#dce5f7", mag: true, on: true, t: "<p><strong>Magnet.</strong> The plate goes onto the Magnetic Block. The beads are pulled to the wall of the well and the liquid turns clear.</p>" },
+    { n: "Remove", liq: null, mag: true, on: true, t: "<p><strong>Remove the liquid.</strong> The pipette takes the liquid out slowly, without touching the beads. What we want is still on the beads.</p>" },
+    { n: "Wash", liq: "#f3ead2", mag: true, on: true, t: "<p><strong>Wash with ethanol.</strong> Ethanol rinses away what is left but keeps the RNA or DNA stuck to the beads. Then the ethanol is removed and the beads dry for a short time.</p>" },
+    { n: "Release", liq: "#dff1e8", mag: false, on: false, t: "<p><strong>Release.</strong> Off the magnet, water is mixed in. The RNA or DNA lets go of the beads and goes into the water.</p>" },
+    { n: "Collect", liq: "#dff1e8", mag: true, on: false, t: "<p><strong>Collect.</strong> Back on the magnet. The clean liquid, now holding the RNA or DNA, is moved to a fresh well. The beads stay behind.</p>" }
+  ];
+  var free = [[168, 92], [190, 120], [205, 100], [230, 128], [250, 96], [182, 140], [215, 146], [240, 112], [200, 76], [226, 84], [176, 112], [244, 142]];
+  var loose = [[170, 100], [196, 128], [222, 92], [234, 138], [186, 150], [206, 112]];
+  var SQ = "M-9 -3 q3 -6 6 0 q3 6 6 0";
+  var svg = $("bead"), liquid, magnet, beads = [], looseG;
+  (function () {
+    svg.setAttribute("viewBox", "110 8 230 172");
+    liquid = el("path", { d: "M152 62 L268 62 L268 130 Q268 168 210 168 Q152 168 152 130 Z" });
+    liquid.style.transition = "fill 320ms ease, opacity 320ms ease";
+    svg.appendChild(liquid);
+    svg.appendChild(el("path", { d: "M150 20 L150 130 Q150 170 210 170 Q270 170 270 130 L270 20", "class": "ln-ink", "stroke-width": 3 }));
+    magnet = el("g", {});
+    magnet.appendChild(el("rect", { x: 284, y: 70, width: 34, height: 90, rx: 5, "class": "f-ink" }));
+    magnet.appendChild(el("text", { x: 301, y: 120, "font-size": 12, "font-weight": 700, "text-anchor": "middle", fill: "#fff", style: "fill:#fff", transform: "rotate(90 301 116)" }, "magnet"));
+    magnet.style.transition = "opacity 260ms ease, transform 360ms var(--ease-out)";
+    svg.appendChild(magnet);
+    looseG = el("g", {});
+    loose.forEach(function (p) { looseG.appendChild(el("path", { d: SQ, transform: "translate(" + (p[0] + 9) + " " + (p[1] + 3) + ")", "class": "ln-ink", "stroke-width": 2.5 })); });
+    looseG.style.transition = "opacity 360ms ease";
+    svg.appendChild(looseG);
+    free.forEach(function (p, k) {
+      var g = el("g", {});
+      var sq = el("path", { d: SQ, "class": "ln-ink", "stroke-width": 2.5 });
+      sq.style.transition = "opacity 300ms ease";
+      g.appendChild(el("circle", { r: 6, fill: "#8a5a2b" })); g.appendChild(sq);
+      g.style.transition = "transform 520ms var(--ease-in-out) " + (k * 18) + "ms";
+      svg.appendChild(g); beads.push([g, sq]);
+    });
+  })();
+  function showBead(i) {
+    var b = steps[i];
+    H.all("button", $("beadbtns")).forEach(function (x, j) { x.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+    liquid.style.fill = b.liq || "#ffffff"; liquid.style.opacity = b.liq ? 1 : 0;
+    magnet.style.opacity = b.mag ? 1 : 0; magnet.style.transform = b.mag ? "none" : "translateX(14px)";
+    looseG.style.opacity = !b.on && b.liq ? 1 : 0;
+    beads.forEach(function (pair, k) {
+      var x = b.mag ? 262 - (k % 3) * 5 : free[k][0], y = b.mag ? 84 + k * 6 : free[k][1];
+      pair[0].style.transform = "translate(" + x + "px," + y + "px)";
+      pair[1].style.opacity = b.on ? 1 : 0;
+    });
+    $("beadout").innerHTML = b.t;
+  }
+  steps.forEach(function (b, i) {
+    var li = document.createElement("li");
+    var x = H.h("button", { type: "button", "aria-pressed": "false" }, '<span class="n">' + (i + 1) + "</span><span>" + b.n + "</span>");
+    x.addEventListener("click", function () { showBead(i); });
+    li.appendChild(x); $("beadbtns").appendChild(li);
+  });
+  showBead(0);
+
+  H.quiz("quiz", [
+    { q: "Why does the robot purify with magnetic beads, when we use spin columns by hand?", r: 1, a: [
+      ["Beads give purer RNA than columns", "That is not the reason. The reason is what the robot can physically do."],
+      ["The robot has no centrifuge, but it does have a magnet", "A magnet can hold beads in place while the pipette removes the liquid."],
+      ["Columns do not work with water", "Columns work fine. The robot simply cannot spin them."]] },
+    { q: "During a water run, the arm is heading for a tip rack that sits crooked in its slot. What do you do?", r: 0, a: [
+      ["Press the E-stop, then stop and message Justin", "A collision is about to happen. That is exactly what the E-stop is for."],
+      ["Reach in and straighten the rack", "Never put your hands in while the arm moves."],
+      ["Wait and see whether it works out", "A collision can damage the pipette. Someone stands at the E-stop for this reason."]] },
+    { q: "The water runs went well. A labmate suggests trying the DMS step with real DMS tomorrow. What do you say?", r: 2, a: [
+      ["Yes, if the fume hood is free", "The rule is not about the hood. No real reagent goes on the robot until Justin says so."],
+      ["Yes, but only with half the amount", "A smaller amount is still a real reagent."],
+      ["No. Real reagents wait for Justin's go", "Water only until Justin says so. That includes ethanol."]] },
+    { q: "Which test decides whether the robot's data can be trusted?", r: 0, a: [
+      ["Robot against hand: the same samples made both ways and sequenced together", "The robot passes if its results match careful work by hand."],
+      ["The Labware Position Check", "That only teaches the robot where the labware sits. It says nothing about the data."],
+      ["One water run without a collision", "A clean water run shows the robot moves safely. It does not show that the chemistry gives the right answer."]] }
+  ]);
+})();
+</script>
+</body>
+</html>

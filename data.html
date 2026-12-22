@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the data · Yesselman Lab RNA Mapping Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem("guide_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+</head>
+<body data-page="data">
+<div id="mast"></div>
+<main id="main">
+  <div class="night head-band">
+  <header class="page-head">
+    <div>
+    <h1>How does a pile of sequences become a number?</h1>
+    <p class="lede">The sequencer returns millions of short sequences. Reactivity is nothing more than careful counting of those sequences. And with a series of ligand concentrations, the counts tell us how tightly a small molecule binds.</p>
+    </div>
+    <div class="head-art" id="headart"></div>
+  </header>
+  </div>
+  <div class="page-body">
+    <nav class="rail" id="rail"></nav>
+    <article class="prose">
+
+      <h2>Count it yourself</h2>
+      <p>A <button class="term">read</button> is the sequence of one DNA molecule. Below are ten reads of the hairpin from <a href="basics.html">Basics</a>, lined up under the known sequence. A yellow letter is a <button class="term">mutation</button>: the read differs from the known sequence there. A blank means the read does not reach that position.</p>
+
+      <figure class="fig">
+        <div class="fig-body">
+          <p class="task">Find the position with the highest reactivity. Click a column to count it.</p>
+          <div class="fig-scroll"><svg id="aln" role="group" aria-label="Ten reads aligned under the known sequence. Click a column to count it." style="min-width:30rem"></svg></div>
+          <div class="readout" id="alnout" aria-live="polite" style="margin-top:0.8rem"><p>Click any column. You will see how many reads cover it and how many are mutated.</p></div>
+          <div class="controls below"><button class="btn primary" id="alncheck" type="button" disabled>This column has the highest reactivity</button></div>
+        </div>
+        <figcaption>Ten reads, counted column by column. The sequencer reads DNA, so U is written as T. Ten reads are far too few for real work. Real data have thousands of reads for each RNA.</figcaption>
+      </figure>
+
+      <h2>The formula</h2>
+      <p>For each position, count two things: the reads that <strong>cover</strong> it, and the reads among those that have a <strong>mutation</strong> there.</p>
+      <p class="formula">reactivity = mutated reads ÷ covering reads</p>
+      <ul>
+        <li><strong>Only A and C count.</strong> A column under G or T (U in the RNA) is not used.</li>
+        <li><strong>Positions start at 0.</strong> The first base is position 0, the second is position 1.</li>
+        <li><strong>Divide by the covering reads, not by all reads.</strong> Read 4 above stops early, so it says nothing about the last four positions.</li>
+      </ul>
+
+      <h2>Why more reads give a steadier number</h2>
+      <p>First, a guess.</p>
+      <div class="quiz" id="predict"></div>
+      <p>Now test it. The figure measures the same position 30 times. Nothing in the tube changes between measurements. Only the reads that happen to be counted are different.</p>
+
+      <figure class="fig">
+        <div class="fig-body fig-cols lean-left">
+          <div>
+            <label class="slider" for="nreads">Reads covering the position: <span id="nreadsv"></span></label>
+            <input type="range" id="nreads" min="2" max="4.3" step="0.01" value="3">
+            <label class="slider" for="prate">True mutation rate: <span id="pratev"></span></label>
+            <input type="range" id="prate" min="0.5" max="10" step="0.5" value="5">
+            <div class="controls below"><button class="btn" id="redraw" type="button">Measure again</button></div>
+          </div>
+          <div>
+            <svg id="strip" role="img" aria-label="Thirty repeated measurements of one position, shown as dots around the true value"></svg>
+            <div class="readout" id="stripout" aria-live="polite"></div>
+          </div>
+        </div>
+        <figcaption>Each dot is one simulated measurement of the same position. The vertical line is the true value. Move the reads slider to the right and the dots close in on the line.</figcaption>
+      </figure>
+
+      <p>This scatter has a name: <button class="term">binomial sampling noise</button>. It comes only from counting a limited number of reads. Ten times more reads makes it about three times smaller.</p>
+      <p>Sampling is not the only source of noise. Differences between tubes and PCR duplicates add to it. Binomial sampling noise is the least noise a measurement can have, which is why we care how many reads each sample gets.</p>
+
+      <h3>The background</h3>
+      <p>Even with no DMS, a few reads would show a mutation, because the copying enzyme and the sequencer make occasional errors. That is the background. Some experiments include a tube without DMS to measure it; in the lab it is labelled NOMOD, for no modification. A DMS signal only means something if it stands clearly above it.</p>
+      <div class="keep"><p>A reactivity is a count divided by a count. Few reads means a noisy number.</p></div>
+
+      <h2>Add ligand and watch</h2>
+      <p>One measurement can show that a ligand binds. It cannot show how tightly. For that we repeat the measurement with more and more ligand.</p>
+      <p>The box below holds 100 RNA molecules. At any moment each one is either <strong>free</strong> or has a ligand <strong>bound</strong>. Move the slider to add ligand.</p>
+
+      <figure class="fig">
+        <div class="fig-body fig-cols lean-left">
+          <svg id="grid" role="img" aria-label="One hundred RNA molecules drawn as circles. Filled circles have a ligand bound."></svg>
+          <div>
+            <label class="slider" for="lig">Ligand concentration: <span id="ligv"></span></label>
+            <input type="range" id="lig" min="-1" max="3" step="0.02" value="-1">
+            <div class="readout" id="gridout" aria-live="polite"></div>
+            <p class="small" style="margin-top:0.8rem">Filled circle: RNA with ligand bound. Empty circle: free RNA.</p>
+          </div>
+        </div>
+        <figcaption>One hundred RNA molecules at a rising ligand concentration. For this RNA, half are bound at 10 µM. The numbers are made up to show the pattern.</figcaption>
+      </figure>
+
+      <p>Think about one base that the ligand covers, and compare the two states.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>State</th><th>The covered base</th><th>Its reactivity</th></tr></thead>
+          <tbody>
+            <tr><td>Free RNA</td><td>Exposed. DMS reaches it.</td><td>High</td></tr>
+            <tr><td>RNA with ligand bound</td><td>Covered. DMS cannot reach it.</td><td>Low</td></tr>
+            <tr><td>A real tube</td><td>A mix of both kinds of molecule</td><td>In between. It tells us what fraction is bound.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>So the reactivity of that base works like a gauge. It reads high when no RNA is bound, low when all of it is bound, and halfway when half is bound.</p>
+
+      <h2>The dissociation constant</h2>
+      <p>The ligand concentration at which <strong>half</strong> of the RNA is bound is called the <button class="term" data-term="dissociation constant">dissociation constant</button>, written K<sub>d</sub>.</p>
+      <ul>
+        <li>A <strong>small</strong> K<sub>d</sub> means little ligand is needed. The binding is <strong>tight</strong>.</li>
+        <li>A <strong>large</strong> K<sub>d</sub> means a lot of ligand is needed. The binding is <strong>weak</strong>.</li>
+      </ul>
+      <p class="formula">fraction bound = [ligand] ÷ ([ligand] + K<sub>d</sub>)</p>
+      <p class="small">Square brackets mean concentration. This simple form assumes there is much more ligand than RNA in the tube.</p>
+      <p>A series of tubes with rising ligand concentration is a <button class="term">titration</button>. Change the K<sub>d</sub> below and see how the curve moves.</p>
+
+      <figure class="fig">
+        <div class="fig-body fig-cols lean-left">
+          <div>
+            <label class="slider" for="kd">K<sub>d</sub> of this RNA: <span id="kdv"></span></label>
+            <input type="range" id="kd" min="-1" max="2.5" step="0.01" value="1">
+            <div class="readout" id="kdout" aria-live="polite"></div>
+          </div>
+          <svg id="curve" role="img" aria-label="Reactivity of a covered base against ligand concentration, for eight tubes"></svg>
+        </div>
+        <figcaption>A titration of 8 tubes. Each dot is one tube. The dashed lines mark the K<sub>d</sub>: the concentration at which the reactivity is halfway between free and bound. The numbers are made up to show the pattern.</figcaption>
+      </figure>
+
+      <h2>Your turn: find the K<sub>d</sub></h2>
+      <p>This is what the analysis does with real data. The dots are a titration of an RNA with a K<sub>d</sub> you do not know. Move the slider until your curve runs through the dots.</p>
+
+      <figure class="fig">
+        <div class="fig-body fig-cols lean-left">
+          <div>
+            <label class="slider" for="guess">Your K<sub>d</sub>: <span id="guessv"></span></label>
+            <input type="range" id="guess" min="-1" max="2.5" step="0.01" value="0">
+            <div class="controls below"><button class="btn primary" id="gcheck" type="button">Check</button><button class="btn" id="gnew" type="button">New RNA</button></div>
+            <div class="readout" id="gout" aria-live="polite" style="margin-top:0.9rem"><p>Line your curve up with the dots, then press Check.</p></div>
+          </div>
+          <svg id="gcurve" role="img" aria-label="Eight measured points and your fitted curve"></svg>
+        </div>
+        <figcaption>Fitting a binding curve by eye. The dots carry a little noise, as real measurements do. After you press Check, the dashed magenta curve is the true one.</figcaption>
+      </figure>
+
+      <details>
+        <summary>If you have met free energy (ΔG) in a chemistry course</summary>
+        <p>K<sub>d</sub> and the free energy of binding are two ways to state the same thing: ΔG° = RT ln K<sub>d</sub>. At 25 °C, RT is 0.593 kcal/mol. A K<sub>d</sub> of 10 µM gives a ΔG° of about −6.8 kcal/mol.</p>
+        <p>Each time the K<sub>d</sub> gets 10 times smaller, ΔG° gets 1.36 kcal/mol more negative. More negative means more favourable, so tighter binding. It is the same rule as for folding: the more negative the ΔG, the more stable the state.</p>
+      </details>
+
+      <h2>Why every tube must match</h2>
+      <p>In a titration, the only thing that should differ between tubes is the ligand concentration. If one tube gets a little more DMS, or a few seconds more reaction time, its dot moves off the curve for a reason that has nothing to do with binding. The fitted K<sub>d</sub> is then wrong.</p>
+      <p>Pipetting many tubes exactly alike by hand is hard. A robot that does it the same way every time is the reason for <a href="robot.html">the robot project</a>.</p>
+      <div class="keep"><p>K<sub>d</sub> is the ligand concentration at which half of the RNA is bound. Smaller K<sub>d</sub>, tighter binding.</p></div>
+
+      <h2>Check yourself</h2>
+      <p class="quiz-intro">Optional. Each answer comes with the reason, and nothing is saved.</p>
+      <div class="quiz" id="quiz"></div>
+
+      <nav id="next"></nav>
+    </article>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var hp = H.hp, $ = H.$, el = H.el;
+
+  /* ---------- ten reads ---------- */
+  var ref = "GGCACAACATAGTGCC".split("");
+  var reads = [[0, 15, { 5: "G" }], [0, 15, {}], [0, 15, { 8: "T" }], [0, 11, { 6: "G" }], [0, 15, {}], [0, 15, { 5: "T" }], [4, 15, { 7: "T" }], [0, 15, {}], [0, 15, { 10: "G" }], [0, 15, { 5: "G" }]];
+  var sel = -1, solved = false;
+  function count(i) {
+    var cov = 0, mut = 0;
+    reads.forEach(function (r) { if (i >= r[0] && i <= r[1]) { cov++; if (r[2][i]) { mut++; } } });
+    return [cov, mut];
+  }
+  var colBox;
+  (function () {
+    var s = $("aln"); s.setAttribute("viewBox", "0 0 480 280");
+    var x0 = 76, cw = 24, y0 = 30, rh = 19;
+    colBox = el("rect", { y: y0 - 14, width: cw - 2, height: rh * 11 + 10, rx: 4, fill: "var(--blue-soft)", "class": "s-blue", "stroke-width": 1.5 });
+    colBox.style.transition = "transform 220ms var(--ease-out), opacity 160ms ease";
+    colBox.style.opacity = 0;
+    s.appendChild(colBox);
+    s.appendChild(el("text", { x: x0 - 10, y: y0 + 5, "font-size": 12, "text-anchor": "end", "font-weight": 700, "class": "t-ink" }, "known"));
+    ref.forEach(function (b, i) {
+      var x = x0 + i * cw;
+      s.appendChild(el("text", { x: x + cw / 2, y: y0 + 5, "font-size": 14, "text-anchor": "middle", "class": "mono t-ink" }, b));
+      s.appendChild(el("text", { x: x + cw / 2, y: y0 + rh * 11 + 14, "font-size": 10, "text-anchor": "middle" }, String(i)));
+    });
+    reads.forEach(function (r, k) {
+      var y = y0 + (k + 1) * rh + 5, i, m, x;
+      s.appendChild(el("text", { x: x0 - 10, y: y + 1, "font-size": 11, "text-anchor": "end" }, "read " + (k + 1)));
+      for (i = r[0]; i <= r[1]; i++) {
+        x = x0 + i * cw; m = r[2][i];
+        if (m) { s.appendChild(el("rect", { x: x + 3, y: y - 13, width: cw - 6, height: 17, "class": "f-mark", rx: 3 })); }
+        s.appendChild(el("text", { x: x + cw / 2, y: y + 1, "font-size": 12.5, "text-anchor": "middle", "class": "mono " + (m ? "t-ink" : "t-mute"), "font-weight": m ? 600 : 400 }, m || ref[i]));
+      }
+    });
+    s.appendChild(el("text", { x: x0 + 8 * cw, y: 274, "font-size": 11, "text-anchor": "middle" }, "position"));
+    ref.forEach(function (b, i) {
+      var hit = el("rect", { x: x0 + i * cw, y: y0 - 14, width: cw, height: rh * 11 + 30, fill: "transparent", "class": "hit", tabindex: 0, role: "button", "aria-label": "Position " + i + ", " + b });
+      H.press(hit, function () {
+        sel = i; colBox.style.opacity = 1; colBox.style.transform = "translateX(" + (x0 + i * cw + 1) + "px)";
+        info(i); $("alncheck").disabled = solved;
+      });
+      s.appendChild(hit);
+    });
+  })();
+  function info(i) {
+    var c = count(i), b = ref[i];
+    var t = "<p><strong>Position " + i + " (" + (b === "T" ? "T, which is U in the RNA" : b) + ").</strong> " + c[0] + " of 10 reads cover it. " + c[1] + " of those " + (c[1] === 1 ? "has" : "have") + " a mutation.</p>";
+    if (b === "A" || b === "C") { t += "<p>Reactivity = " + c[1] + " ÷ " + c[0] + " = <strong>" + (c[1] / c[0]).toFixed(2) + "</strong>. " + (hp.isPaired(i) ? "This base is paired in the stem." : "This base is unpaired in the loop.") + "</p>"; }
+    else { t += "<p>This is a G or U, so the column is not used. Only A and C count.</p>"; }
+    $("alnout").innerHTML = t;
+  }
+  $("alncheck").addEventListener("click", function () {
+    if (sel < 0) { return; }
+    info(sel);
+    if (sel === 5) {
+      solved = true; $("alncheck").disabled = true;
+      $("alnout").innerHTML += "<p><strong>Correct.</strong> Position 5 has 3 mutated reads out of 10, a reactivity of 0.30. It is an unpaired A in the loop, as Basics predicts.</p>";
+    } else {
+      $("alnout").innerHTML += "<p><strong>Not the highest.</strong> Look for the column with the most yellow letters, and check that it is an A or a C.</p>";
+    }
+  });
+
+  H.quiz("predict", [
+    { q: "The same tube is sequenced twice: once with 1,000 reads at a position and once with 10,000. Which measurement is likely to land closer to the true value?", r: 1, a: [
+      ["The one with 1,000 reads", "Fewer reads means each read moves the result more, so the result scatters more."],
+      ["The one with 10,000 reads", "More reads average out the chance of which molecules were counted."],
+      ["Neither: it is the same tube", "The tube is the same, but we only count a sample of its molecules, and a bigger sample is steadier."]] }
+  ]);
+
+  /* ---------- counting noise ---------- */
+  function binom(n, p) { var c = 0, i; for (i = 0; i < n; i++) { if (Math.random() < p) { c++; } } return c; }
+  var strip = $("strip"), sdots = [], ticks = [], truth0;
+  (function () {
+    strip.setAttribute("viewBox", "0 0 420 132");
+    var x0 = 30, x1 = 400, i;
+    strip.appendChild(el("line", { x1: x0, y1: 96, x2: x1, y2: 96, "class": "ln" }));
+    [0, 0.5, 1, 1.5, 2].forEach(function (f) {
+      var x = x0 + (x1 - x0) * f / 2;
+      strip.appendChild(el("line", { x1: x, y1: 96, x2: x, y2: 101, "class": "ln" }));
+      var t = el("text", { x: x, y: 114, "font-size": 11, "text-anchor": "middle" }); strip.appendChild(t); ticks.push([f, t]);
+    });
+    strip.appendChild(el("text", { x: (x0 + x1) / 2, y: 129, "font-size": 11, "text-anchor": "middle" }, "measured reactivity"));
+    strip.appendChild(el("line", { x1: (x0 + x1) / 2, y1: 20, x2: (x0 + x1) / 2, y2: 96, "class": "ln-ink", "stroke-width": 2 }));
+    strip.appendChild(el("text", { x: (x0 + x1) / 2, y: 13, "font-size": 11, "text-anchor": "middle", "class": "t-ink" }, "true value"));
+    for (i = 0; i < 30; i++) {
+      sdots[i] = el("circle", { cx: 0, cy: 44 + ((i * 37) % 38), r: 4.5, "class": "f-mark s-ink", "stroke-width": 1 });
+      sdots[i].style.transition = "transform 360ms var(--ease-out)";
+      sdots[i].style.transform = "translateX(" + ((x0 + x1) / 2) + "px)";
+      strip.appendChild(sdots[i]);
+    }
+  })();
+  function drawStrip() {
+    var n = Math.pow(10, parseFloat($("nreads").value));
+    n = n > 1000 ? Math.round(n / 100) * 100 : Math.round(n / 10) * 10;
+    var p = parseFloat($("prate").value) / 100, x0 = 30, x1 = 400, max = 2 * p, i, k, first = null;
+    $("nreadsv").textContent = H.fmt(n); $("pratev").textContent = (p * 100).toFixed(1) + "%";
+    ticks.forEach(function (t) { t[1].textContent = (t[0] * p).toFixed(3); });
+    for (i = 0; i < 30; i++) {
+      k = binom(n, p); if (i === 0) { first = k; }
+      sdots[i].style.transform = "translateX(" + (x0 + (x1 - x0) * Math.min(k / n, max) / max).toFixed(1) + "px)";
+    }
+    var sd = Math.sqrt(p * (1 - p) / n);
+    $("stripout").innerHTML = "<p>One measurement: <strong>" + H.fmt(first) + "</strong> mutated of <strong>" + H.fmt(n) + "</strong> reads, so reactivity = <strong>" + (first / n).toFixed(4) + "</strong>.</p><p>Binomial sampling noise (one standard deviation): ± " + sd.toFixed(4) + ", which is <strong>" + (100 * sd / p).toFixed(0) + "%</strong> of the true value.</p>";
+  }
+  $("nreads").addEventListener("input", drawStrip); $("prate").addEventListener("input", drawStrip); $("redraw").addEventListener("click", drawStrip);
+  drawStrip();
+
+  /* ---------- titration ---------- */
+  var RF = 0.05, RB = 0.01;                       /* reactivity of the covered base: free and bound */
+  var CONCS = [0.1, 0.3, 1, 3, 10, 30, 100, 300]; /* µM, the 8 tubes */
+  function react(c, kd) { return RF - (RF - RB) * c / (c + kd); }
+  function show(v) { return v < 1 ? v.toFixed(2) : (v < 10 ? v.toFixed(1) : v.toFixed(0)); }
+
+  /* 100 molecules */
+  var orderIdx = [], gdots = [];
+  (function () {
+    var i, j, t, seed = 7, s = $("grid");
+    for (i = 0; i < 100; i++) { orderIdx.push(i); }
+    for (i = 99; i > 0; i--) { seed = (seed * 9301 + 49297) % 233280; j = Math.floor(seed / 233280 * (i + 1)); t = orderIdx[i]; orderIdx[i] = orderIdx[j]; orderIdx[j] = t; }
+    s.setAttribute("viewBox", "0 0 300 300");
+    for (i = 0; i < 100; i++) {
+      gdots[i] = el("circle", { cx: 24 + (i % 10) * 28, cy: 24 + Math.floor(i / 10) * 28, r: 9.5, "class": "s-ink", "stroke-width": 1.5, fill: "var(--surface)" });
+      gdots[i].style.transition = "fill 160ms ease";
+      s.appendChild(gdots[i]);
+    }
+  })();
+  function drawGrid() {
+    var L = Math.pow(10, parseFloat($("lig").value)), kd = 10, nb = Math.round(100 * L / (L + kd)), i;
+    for (i = 0; i < 100; i++) { gdots[orderIdx[i]].setAttribute("fill", i < nb ? "var(--lig)" : "var(--surface)"); }
+    $("ligv").textContent = show(L) + " µM";
+    $("gridout").innerHTML = "<p><strong>" + nb + " of 100</strong> RNA molecules have a ligand bound.</p><p>Reactivity of a covered base in this tube: <strong>" + react(L, kd).toFixed(3) + "</strong> (free 0.050, bound 0.010).</p>";
+  }
+  $("lig").addEventListener("input", drawGrid); drawGrid();
+
+  /* the plot used by the two curve figures.
+     o: { kd: curve to draw, points: [[c, r]...], truth: kd of the dashed magenta curve, markKd: bool } */
+  function plot(svg, o) {
+    H.clear(svg); svg.setAttribute("viewBox", "0 0 420 262");
+    var x0 = 54, x1 = 408, y0 = 205, y1 = 18, lmin = -1.5, lmax = 3, rmax = 0.06;
+    function X(c) { return x0 + (x1 - x0) * (Math.log(c) / Math.LN10 - lmin) / (lmax - lmin); }
+    function Y(r) { return y0 - (y0 - y1) * r / rmax; }
+    function path(kd) { var d = "", l, c; for (l = lmin; l <= lmax + 0.001; l += 0.05) { c = Math.pow(10, l); d += (d ? "L" : "M") + X(c).toFixed(1) + " " + Y(react(c, kd)).toFixed(1) + " "; } return d; }
+    [0, 0.02, 0.04, 0.06].forEach(function (v) {
+      svg.appendChild(el("line", { x1: x0, y1: Y(v), x2: x1, y2: Y(v), "class": "ln-soft" }));
+      svg.appendChild(el("text", { x: x0 - 7, y: Y(v) + 4, "font-size": 11, "text-anchor": "end" }, v.toFixed(2)));
+    });
+    [0.1, 1, 10, 100, 1000].forEach(function (c) {
+      svg.appendChild(el("line", { x1: X(c), y1: y0, x2: X(c), y2: y0 + 5, "class": "ln" }));
+      svg.appendChild(el("text", { x: X(c), y: y0 + 19, "font-size": 11, "text-anchor": "middle" }, String(c)));
+    });
+    svg.appendChild(el("line", { x1: x0, y1: y0, x2: x1, y2: y0, "class": "ln" }));
+    svg.appendChild(el("text", { x: (x0 + x1) / 2, y: y0 + 40, "font-size": 12, "text-anchor": "middle" }, "ligand concentration (µM, each step is 10 times more)"));
+    svg.appendChild(el("text", { x: 14, y: (y0 + y1) / 2, "font-size": 12, transform: "rotate(-90 14 " + ((y0 + y1) / 2) + ")", "text-anchor": "middle" }, "reactivity"));
+    if (o.truth) { svg.appendChild(el("path", { d: path(o.truth), "class": "s-lig", fill: "none", "stroke-width": 3, "stroke-dasharray": "7 5" })); }
+    svg.appendChild(el("path", { d: path(o.kd), "class": "ln-ink", "stroke-width": 2.5 }));
+    if (o.markKd) {
+      svg.appendChild(el("line", { x1: X(o.kd), y1: y0, x2: X(o.kd), y2: Y(react(o.kd, o.kd)), "class": "s-lig", "stroke-width": 2, "stroke-dasharray": "5 4" }));
+      svg.appendChild(el("line", { x1: x0, y1: Y(react(o.kd, o.kd)), x2: X(o.kd), y2: Y(react(o.kd, o.kd)), "class": "s-lig", "stroke-width": 2, "stroke-dasharray": "5 4" }));
+      svg.appendChild(el("text", { x: X(o.kd) + 6, y: y0 - 8, "font-size": 12.5, "font-weight": 700, "class": "t-ink" }, "Kd"));
+    }
+    o.points.forEach(function (p) { svg.appendChild(el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 5.5, "class": "f-mark s-ink", "stroke-width": 1.2 })); });
+  }
+
+  function drawKd() {
+    var kd = Math.pow(10, parseFloat($("kd").value));
+    $("kdv").textContent = show(kd) + " µM";
+    plot($("curve"), { kd: kd, markKd: true, points: CONCS.map(function (c) { return [c, react(c, kd)]; }) });
+    var useful = CONCS.filter(function (c) { var f = c / (c + kd); return f > 0.1 && f < 0.9; }).length;
+    $("kdout").innerHTML = "<p>At " + show(kd) + " µM ligand, half of the RNA is bound and the reactivity is 0.030, halfway between free (0.050) and bound (0.010).</p><p><strong>" + useful + " of the 8 tubes</strong> sit on the changing part of the curve. Those are the tubes that tell us the K<sub>d</sub>.</p>";
+  }
+  $("kd").addEventListener("input", drawKd); drawKd();
+
+  /* fit by eye */
+  var truth, pts, revealed;
+  function gauss() { var u = 0, v = 0; while (u === 0) { u = Math.random(); } while (v === 0) { v = Math.random(); } return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function newGame() {
+    truth = Math.pow(10, -0.3 + Math.random() * 2.3);
+    pts = CONCS.map(function (c) { return [c, Math.max(0.002, react(c, truth) + gauss() * 0.0015)]; });
+    revealed = false; $("gout").innerHTML = "<p>Line your curve up with the dots, then press Check.</p>"; drawGuess();
+  }
+  function drawGuess() {
+    var g = Math.pow(10, parseFloat($("guess").value));
+    $("guessv").textContent = show(g) + " µM";
+    plot($("gcurve"), { kd: g, points: pts, truth: revealed ? truth : null });
+  }
+  $("guess").addEventListener("input", drawGuess);
+  $("gnew").addEventListener("click", newGame);
+  $("gcheck").addEventListener("click", function () {
+    var g = Math.pow(10, parseFloat($("guess").value)), ratio = Math.max(g / truth, truth / g);
+    revealed = true; drawGuess();
+    var verdict = ratio <= 1.5 ? "Very close." : (ratio <= 3 ? "Close." : "Not yet.");
+    var tip = ratio <= 3 ? "" : " Look for the concentration where the dots are halfway down, at a reactivity of 0.03.";
+    $("gout").innerHTML = "<p><strong>" + verdict + "</strong> You said " + show(g) + " µM. The true K<sub>d</sub> is " + show(truth) + " µM, " + (ratio < 1.05 ? "the same within 5%" : "a factor of " + ratio.toFixed(1) + " apart") + "." + tip + "</p><p>Press New RNA to try another one.</p>";
+  });
+  newGame();
+
+  H.quiz("quiz", [
+    { q: "A position is covered by 2,000 reads. 60 of them have a mutation there. What is its reactivity?", r: 1, a: [
+      ["0.30", "That would need 600 mutated reads. 60 ÷ 2,000 = 0.03."],
+      ["0.03", "60 ÷ 2,000 = 0.03, or 3%."],
+      ["33", "That is 2,000 ÷ 60, upside down. A reactivity is a fraction: 60 ÷ 2,000 = 0.03."]] },
+    { q: "A position shows a few mutated reads even where DMS could not have reacted. Where do they come from?", r: 0, a: [
+      ["Errors made by the copying enzyme and the sequencer", "Both make occasional errors. That is the background, and a DMS signal has to stand clearly above it."],
+      ["Leftover DMS in the sequencer", "DMS is removed long before sequencing in every sample."],
+      ["The barcode", "The barcode only says which sample a read belongs to."]] },
+    { q: "RNA X binds a ligand with a K<sub>d</sub> of 2 µM. RNA Y binds the same ligand with a K<sub>d</sub> of 200 µM. Which binds more tightly?", r: 0, a: [
+      ["RNA X", "X is half bound at only 2 µM. Y needs 100 times more ligand. Smaller K<sub>d</sub> means tighter binding."],
+      ["RNA Y", "A larger K<sub>d</sub> means more ligand is needed, so the binding is weaker."],
+      ["They bind equally tightly", "Their K<sub>d</sub> values differ 100-fold."]] },
+    { q: "The ligand concentration is 3 times the K<sub>d</sub>. What fraction of the RNA is bound?", r: 2, a: [
+      ["One half", "One half is bound when the concentration equals the K<sub>d</sub>."],
+      ["One quarter", "That is the fraction still free. Fraction bound = 3 ÷ (3 + 1)."],
+      ["Three quarters", "Fraction bound = 3 ÷ (3 + 1) = 0.75."]] }
+  ]);
+})();
+</script>
+</body>
+</html>

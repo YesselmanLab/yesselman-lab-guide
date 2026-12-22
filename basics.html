@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basics · Yesselman Lab RNA Mapping Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem("guide_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+</head>
+<body data-page="basics">
+<div id="mast"></div>
+<main id="main">
+  <div class="night head-band">
+  <header class="page-head">
+    <div>
+    <h1>How can a chain of four letters make a shape?</h1>
+    <p class="lede">RNA is one long chain. It folds back on itself, and the fold decides what the RNA can do. This page shows the one rule behind the fold, and how a chemical called DMS lets us read it.</p>
+    </div>
+    <div class="head-art" id="headart"></div>
+  </header>
+  </div>
+  <div class="page-body">
+    <nav class="rail" id="rail"></nav>
+    <article class="prose">
+
+      <h2 id="new">New to biology? Start here</h2>
+      <p class="small">If you already know what DNA, RNA and a base are, skip to <a href="#rule">Four bases, one rule</a>.</p>
+      <p>Every living cell keeps its instructions in a long molecule called <strong>DNA</strong>. When the cell needs one instruction, it copies that piece into a similar molecule called <strong>RNA</strong>.</p>
+      <p>Many RNAs are messages. The cell reads them to build a <strong>protein</strong>, and proteins do much of the work in a cell. Other RNAs are not messages: they fold into a shape and do a job themselves.</p>
+      <p>This lab studies the shapes that RNA folds into.</p>
+      <dl class="plainwords">
+        <div><dt>DNA</dt><dd>Stores the instructions. Usually two strands side by side. Very stable.</dd></div>
+        <div><dt>RNA</dt><dd>A working copy of a piece of DNA. Usually one strand, so it can fold back on itself. Breaks easily.</dd></div>
+        <div><dt>Protein</dt><dd>A large folded molecule that does a job.</dd></div>
+        <div><dt>Enzyme</dt><dd>A protein that carries out one chemical reaction. Some enzymes copy DNA or RNA. We use several of those.</dd></div>
+      </dl>
+
+      <h2>Meet the four letters</h2>
+      <p>RNA is a chain. Each link in the chain carries one of four small molecules, called <button class="term" data-term="base">bases</button>. Their names are long, so everybody writes only the first letter: <strong>A</strong>, <strong>C</strong>, <strong>G</strong> or <strong>U</strong>.</p>
+
+      <figure class="fig">
+        <div class="fig-body">
+          <div class="controls">
+            <div class="seg" id="letterseg" role="group" aria-label="Which base to show">
+              <button data-v="A" aria-pressed="true">A</button>
+              <button data-v="C" aria-pressed="false">C</button>
+              <button data-v="G" aria-pressed="false">G</button>
+              <button data-v="U" aria-pressed="false">U</button>
+            </div>
+          </div>
+          <div class="fig-cols">
+            <svg id="letter" class="draw" viewBox="0 0 340 190" role="img" aria-label="One base on its chain, next to the base it pairs with"></svg>
+            <div class="readout" id="letterout" aria-live="polite" style="min-height:9rem"></div>
+          </div>
+        </div>
+        <figcaption>The base you picked is on the left, and its partner is on the right. The dashed lines are <button class="term" data-term="hydrogen bond">hydrogen bonds</button>, the weak attractions that hold a pair together. A simplified drawing: only the rings are shown.</figcaption>
+      </figure>
+
+      <p>A and G are big, with two rings. C and U are small, with one ring. A pair is always one big base and one small base.</p>
+      <details>
+        <summary>What about T?</summary>
+        <p>DNA uses almost the same letters, but it has <strong>T</strong> (thymine) where RNA has U. So if you see a T, you are looking at DNA. If you see a U, it is RNA. In DNA, A pairs with T.</p>
+      </details>
+
+      <h2 id="rule">Four bases, one rule</h2>
+      <p>So an RNA is a row of bases, like letters in a word. The order of the bases is the <button class="term">sequence</button>.</p>
+      <p>The rule is short: <strong>G pairs with C, and A pairs with U.</strong> Use it below.</p>
+
+      <figure class="fig">
+        <div class="fig-body">
+          <p class="task">The first five bases of an RNA are <span class="seq">G G C A C</span>. Pick the base that pairs with each one.</p>
+          <div class="pairs" id="pairgame"></div>
+          <div class="readout" id="pairout" aria-live="polite" style="margin-top:1rem"><p>Five pairs to find. Wrong picks cost nothing.</p></div>
+        </div>
+        <figcaption>Five bases and their partners. When all five are paired, you have built a stem.</figcaption>
+      </figure>
+
+      <h2>The chain folds back on itself</h2>
+      <p>The RNA used on this site has 16 bases. We always write a sequence from the end called 5' ("five prime") to the end called 3' ("three prime"):</p>
+      <p class="formula"><span class="seq">5' GGCACAACAUAGUGCC 3'</span></p>
+      <p>Its last five bases are <span class="seq">GUGCC</span>. Read backwards, those are exactly the partners you just picked. So this RNA needs no second chain. It bends in the middle and its two ends pair with each other.</p>
+
+      <figure class="fig">
+        <div class="fig-body">
+          <div class="controls">
+            <div class="seg" id="foldseg" role="group" aria-label="Shape of the chain">
+              <button data-v="open" aria-pressed="true">Unfolded</button>
+              <button data-v="closed" aria-pressed="false">Folded</button>
+            </div>
+          </div>
+          <div class="fig-cols lean-left">
+            <svg id="hp" role="group" aria-label="A hairpin of 16 bases. A stem of five base pairs is closed by a loop of six unpaired bases."></svg>
+            <div>
+              <div class="readout" id="hpout" aria-live="polite"><p>Press <strong>Folded</strong> and watch the two ends fold together. Then click any base.</p></div>
+              <p class="small" style="margin-top:1rem">The small number next to each base is its position. In the lab's data, positions are counted from 0, so the first base is position 0.</p>
+            </div>
+          </div>
+        </div>
+        <figcaption>The same 16 bases, unfolded and folded. Positions 0 to 4 pair with positions 15 to 11. The six bases in the middle have no partner.</figcaption>
+      </figure>
+
+      <ul>
+        <li>A run of <button class="term" data-term="base pair">base pairs</button> is a <button class="term">stem</button>.</li>
+        <li>The unpaired bases that close a stem are a <button class="term">loop</button>.</li>
+        <li>A stem with its loop is a <button class="term">hairpin</button>. Real RNAs are built from many stems and loops.</li>
+        <li>The list of which base pairs with which is the <button class="term">secondary structure</button>.</li>
+      </ul>
+      <details>
+        <summary>Is that really the only pairing rule?</summary>
+        <p>Almost. G can also pair with U. That pair is weaker than G with C or A with U. We leave it out here, but you will meet it in real RNAs.</p>
+      </details>
+      <div class="keep"><p>Every base in a folded RNA is either paired or unpaired. Our whole method is a way to read that out.</p></div>
+
+      <h2>DMS marks the open bases</h2>
+      <p>No microscope shows which bases of an RNA are paired. So we let a chemical test every base for us, and then we read what the chemical did. The chemical is called <button class="term">DMS</button>. Add it to the hairpin and watch which bases it marks.</p>
+
+      <figure class="fig">
+        <div class="fig-body">
+          <div class="controls">
+            <div class="seg" id="dmsseg" role="group" aria-label="What is in the tube">
+              <button data-v="none" aria-pressed="true">No DMS</button>
+              <button data-v="dms" aria-pressed="false">Add DMS</button>
+              <button data-v="lig" aria-pressed="false">DMS, with a ligand in the loop</button>
+            </div>
+          </div>
+          <div class="fig-cols lean-left">
+            <svg id="hp2" role="img" aria-label="The hairpin. Yellow dots show the bases that DMS has marked."></svg>
+            <div>
+              <svg id="bars" role="img" aria-label="Bar chart of the reactivity of each position"></svg>
+              <div class="readout" id="modeout" aria-live="polite" style="margin-top:0.6rem"></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>A yellow dot is a <button class="term">methyl group</button> added by DMS. The bars show the <button class="term">reactivity</button> of each position. Grey positions are G or U, which this method does not measure. The numbers are made up to show the pattern.</figcaption>
+      </figure>
+
+      <h3>The molecule itself</h3>
+      <p>DMS is small: one sulfur, four oxygens, and two methyl groups. Turn it around.</p>
+      <figure class="fig">
+        <div class="fig-body" data-hint="Drag to turn it">
+          <div class="fig-cols">
+            <div class="viewport3d"><canvas id="dms3d" role="img" aria-label="A ball-and-stick drawing of one molecule of dimethyl sulfate: a sulfur atom in the middle, four oxygen atoms around it, and a methyl group on two of the oxygens. Use the arrow keys to turn it."></canvas><p class="cap">Drag to turn. Point at an atom.</p></div>
+            <div>
+              <div class="controls">
+                <div class="seg quiet" id="dmsview" role="group" aria-label="What to show">
+                  <button data-v="all" aria-pressed="true">Whole molecule</button>
+                  <button data-v="methyl" aria-pressed="false">The two methyl groups</button>
+                </div>
+              </div>
+              <div class="readout" id="dmsout" aria-live="polite" style="min-height:7.5rem"></div>
+              <ul class="atomkey" aria-label="Colours of the atoms">
+                <li><i style="background:#ffc21a"></i>sulfur (S)</li><li><i style="background:#e5484d"></i>oxygen (O)</li><li><i style="background:#5c6788"></i>carbon (C)</li><li><i style="background:#d9dff0"></i>hydrogen (H)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <figcaption>Dimethyl sulfate, (CH<sub>3</sub>O)<sub>2</sub>SO<sub>2</sub>, as balls and sticks. A teaching drawing: the bond lengths and angles are close to the real ones, not measured.</figcaption>
+      </figure>
+
+      <ul>
+        <li>DMS (dimethyl sulfate) adds a methyl group to <strong>A</strong> and to <strong>C</strong>. The atom it hits is on the side of the base that makes the base pair.</li>
+        <li>If the A or C is <strong>paired</strong>, that side is hidden inside the stem and DMS cannot reach it.</li>
+        <li>If the A or C is <strong>unpaired</strong>, that side is open and DMS marks it.</li>
+        <li><strong>G and U are not measured.</strong> A grey bar tells you nothing about pairing.</li>
+      </ul>
+      <details>
+        <summary>Which atoms, exactly?</summary>
+        <p>DMS adds its methyl group to the nitrogen called N1 on A and the nitrogen called N3 on C. In a base pair these nitrogens hold a hydrogen bond to the partner base, so they are both buried and busy.</p>
+      </details>
+
+      <h2>From a mark to a number</h2>
+      <p>We cannot see methyl groups either. But a later step copies the RNA into DNA, and the enzyme that does the copying writes the wrong letter opposite a methylated base. A wrong letter is a <button class="term">mutation</button>, and a sequencer can count mutations.</p>
+      <p class="formula">reactivity = reads with a mutation there ÷ reads that cover that position</p>
+      <p>A tall bar means DMS often reached that base. <a href="data.html">Reading the data</a> lets you do the counting yourself.</p>
+
+      <h2>Now you predict</h2>
+      <p>Here is a different hairpin with the same shape. Before any DMS goes in, mark the bases you expect DMS to react with.</p>
+
+      <figure class="fig">
+        <div class="fig-body fig-cols lean-left">
+          <svg id="hp3" role="group" aria-label="A second hairpin of 16 bases. Click the bases you expect DMS to mark."></svg>
+          <div>
+            <p class="task">Click every base that DMS will mark. Click again to unmark. Then press Check.</p>
+            <div class="controls"><button class="btn primary" id="check3" type="button">Check</button><button class="btn" id="reset3" type="button">Clear</button></div>
+            <div class="readout" id="out3" aria-live="polite"><p>Nothing marked yet.</p></div>
+          </div>
+        </div>
+        <figcaption>A prediction, then the answer. After you press Check, a solid green ring is a correct pick, a dashed red ring is a wrong pick, and a yellow dot shows a base you missed.</figcaption>
+      </figure>
+
+      <h2>What a ligand changes</h2>
+      <p>A small molecule that binds to an RNA is called a <button class="term">ligand</button>. Go back to the DMS figure and press the third button. A ligand now sits in the loop. It covers positions 5 and 6, so DMS cannot reach them and their bars drop.</p>
+      <p>A local drop in reactivity where a ligand binds is a <button class="term">protection footprint</button>. It is how we see that a ligand binds, and roughly where.</p>
+      <h3>What DMS does not tell you</h3>
+      <ul>
+        <li><strong>Nothing about G and U.</strong></li>
+        <li><strong>A drop is not proof of contact.</strong> A ligand can also change the fold somewhere else in the RNA, and that changes reactivity at a distance.</li>
+        <li><strong>One measurement gives yes or no.</strong> To learn how tightly a ligand binds, we need a series of concentrations.</li>
+      </ul>
+
+      <div class="safety">
+        <h3>Safety</h3>
+        <p>DMS is toxic and a suspected carcinogen. It can methylate your DNA the same way it methylates RNA. It is only ever opened in the fume hood, with double gloves. You will not handle DMS until Justin says so.</p>
+      </div>
+
+      <div class="keep"><p>High reactivity means an exposed, unpaired A or C. Low reactivity means paired, or covered by something bound there.</p></div>
+
+      <h2>Check yourself</h2>
+      <p class="quiz-intro">Optional. Each answer comes with the reason, and nothing is saved.</p>
+      <div class="quiz" id="quiz"></div>
+
+      <nav id="next"></nav>
+    </article>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="assets/site.js"></script>
+<script src="assets/model3d.js"></script>
+<script>
+(function () {
+  "use strict";
+  var hp = H.hp, $ = H.$;
+
+  var partner = { G: "C", C: "G", A: "U", U: "A" };
+
+  /* ---------- meet the four letters ----------
+     One base drawn as its rings (A and G two rings, C and U one), next to its partner. */
+  function rings(cx, big, dir) {
+    /* dir 1: the chain is on the left of the base. dir -1: mirrored. Returns the rings and the point where the chain joins. */
+    function pt(dx, dy) { return (cx + dir * dx).toFixed(1) + "," + (95 + dy).toFixed(1); }
+    var hex = [pt(0, -34), pt(29.4, -17), pt(29.4, 17), pt(0, 34), pt(-29.4, 17), pt(-29.4, -17)].join(" ");
+    var s = '<polygon class="shape" points="' + hex + '"/>';
+    if (big) { s += '<polygon class="shape" points="' + [pt(-29.4, -17), pt(-61.7, -27.5), pt(-81.7, 0), pt(-61.7, 27.5), pt(-29.4, 17)].join(" ") + '"/>'; }
+    return { svg: s, x: cx + dir * (big ? -61.7 : -29.4), y: 95 + (big ? 27.5 : 17) };
+  }
+  var letterText = {
+    A: "<p><strong>A is adenine.</strong> It is one of the two big bases, with two rings.</p><p>Its partner is <strong>U</strong>. Two hydrogen bonds hold them together.</p>",
+    C: "<p><strong>C is cytosine.</strong> It is one of the two small bases, with one ring.</p><p>Its partner is <strong>G</strong>. Three hydrogen bonds hold them together.</p>",
+    G: "<p><strong>G is guanine.</strong> It is one of the two big bases, with two rings.</p><p>Its partner is <strong>C</strong>. Three hydrogen bonds hold them together, so this pair is stronger than A with U.</p>",
+    U: "<p><strong>U is uracil.</strong> It is one of the two small bases, with one ring. Only RNA has it.</p><p>Its partner is <strong>A</strong>. Two hydrogen bonds hold them together.</p>"
+  };
+  function showLetter(b) {
+    var big = b === "A" || b === "G", cL = big ? 136 : 104, cR = cL + 104.8, p = partner[b];
+    var L = rings(cL, big, 1), R = rings(cR, !big, -1), s = "", ys = (b === "G" || b === "C") ? [-13, 0, 13] : [-8, 8];
+    s += '<path class="soft" d="M34 14V176M306 14V176"/>';
+    s += '<path class="ln" d="M34 ' + (L.y + 14) + "L" + L.x.toFixed(1) + " " + L.y + '"/><path class="ln dim" d="M306 ' + (R.y + 14) + "L" + R.x.toFixed(1) + " " + R.y + '"/>';
+    s += L.svg + '<g class="dim">' + R.svg + "</g>";
+    ys.forEach(function (y) { s += '<path class="hb" d="M' + (cL + 34) + " " + (95 + y) + "H" + (cR - 34) + '"/>'; });
+    s += '<text class="big" x="' + cL + '" y="105">' + b + '</text><text class="big" x="' + cR + '" y="105">' + p + "</text>";
+    s += '<text class="lab l" x="42" y="26">chain</text>';
+    $("letter").innerHTML = s;
+    $("letter").setAttribute("aria-label", hp.names[b] + " on its chain, paired with " + hp.names[p]);
+    $("letterout").innerHTML = letterText[b];
+  }
+  H.seg($("letterseg"), showLetter); showLetter("A");
+
+  /* ---------- pick the partner of each of the first five bases ---------- */
+  var found = 0, tries = 0;
+  [0, 1, 2, 3, 4].forEach(function (i) {
+    var b = hp.seq[i], want = partner[b];
+    var row = H.h("div", { "class": "pairrow", role: "group", "aria-label": "Partner for " + b + " at position " + i });
+    row.appendChild(H.h("span", { "class": "chip" }, b));
+    row.appendChild(H.h("span", { "class": "lbl" }, "pairs with"));
+    var slot = H.h("span", { "class": "chip empty", "aria-hidden": "true" }, "?");
+    row.appendChild(slot);
+    var picks = H.h("span", { "class": "pick" });
+    var msg = H.h("span", { "class": "msg", "aria-live": "polite" });
+    ["A", "C", "G", "U"].forEach(function (c) {
+      var btn = H.h("button", { type: "button", "aria-label": "Pair " + b + " with " + c }, c);
+      btn.addEventListener("click", function () {
+        tries++;
+        if (c === want) {
+          slot.textContent = c; slot.className = "chip ok";
+          H.all("button", picks).forEach(function (x) { x.disabled = true; });
+          btn.classList.add("hit-ok");
+          msg.textContent = "Yes. " + b + " pairs with " + c + ".";
+          found++;
+          $("pairout").innerHTML = found === 5
+            ? "<p><strong>All five paired, in " + tries + " picks.</strong> Read your partners from bottom to top: G, U, G, C, C. That is the end of the RNA in the next figure.</p>"
+            : "<p>" + found + " of 5 paired.</p>";
+        } else {
+          btn.classList.remove("miss"); void btn.offsetWidth; btn.classList.add("miss");
+          msg.textContent = "No. " + b + " pairs with " + want + ", not with " + c + ".";
+        }
+      });
+      picks.appendChild(btn);
+    });
+    picks.appendChild(msg);
+    row.appendChild(picks); $("pairgame").appendChild(row);
+  });
+
+  /* ---------- unfolded and folded; click a base ---------- */
+  var sel = -1, isOpen = true;
+  var fig = H.hairpin($("hp"), { open: true, onPick: function (i) { sel = i; paint(); describe(i); } });
+  function paint() { fig.set({ cls: function (i) { return i === sel ? "sel" : ""; } }); }
+  function describe(i) {
+    var b = hp.seq[i], t = "<p><strong>Position " + i + ": " + b + " (" + hp.names[b] + ").</strong></p>";
+    if (isOpen) { t += "<p>The chain is unfolded, so nothing is paired yet. Press <strong>Folded</strong>.</p>"; }
+    else if (hp.isPaired(i)) { t += "<p>It is <strong>paired</strong> with the " + hp.seq[hp.pairs[i]] + " at position " + hp.pairs[i] + ". It is part of the stem.</p>"; }
+    else { t += "<p>It is <strong>unpaired</strong>. It is part of the loop.</p>"; }
+    $("hpout").innerHTML = t;
+  }
+  H.seg($("foldseg"), function (v) {
+    isOpen = v === "open"; fig.fold(isOpen, true);
+    if (sel >= 0) { describe(sel); }
+    else { $("hpout").innerHTML = isOpen ? "<p>Press <strong>Folded</strong> and watch the two ends fold together. Then click any base.</p>" : "<p><strong>Folded.</strong> Bases joined by a dashed line are paired. Click any base to see where it sits.</p>"; }
+  });
+  paint();
+
+  /* ---------- DMS on the hairpin ---------- */
+  var text = {
+    none: "<p><strong>No DMS.</strong> Nothing is marked. Every A and C still shows a very small value. It comes from errors made by the copying enzyme and the sequencer.</p>",
+    dms: "<p><strong>With DMS.</strong> Positions 5, 6, 7, 8 and 10 are marked and their bars are tall. Positions 2, 3, 4, 14 and 15 are also A or C, but they are paired, so their bars stay low.</p>",
+    lig: "<p><strong>With DMS and a ligand in the loop.</strong> Positions 5 and 6 are no longer marked and their bars have dropped. The ligand covers them.</p>"
+  };
+  var fig2 = H.hairpin($("hp2")), bars = H.bars($("bars"));
+  function setMode(m) {
+    fig2.set({
+      cls: function (i) { return m === "none" ? "" : hp.shade(hp.react(i, m)); },
+      marks: function (i) { var r = hp.react(i, m); return m !== "none" && r !== null && r >= 0.03; },
+      ligand: m === "lig"
+    });
+    bars.set(hp.seq.map(function (_, i) { return hp.react(i, m); }));
+    $("modeout").innerHTML = text[m];
+  }
+  H.seg($("dmsseg"), setMode); setMode("none");
+  H.link(fig2, bars);
+
+  /* ---------- the DMS molecule ---------- */
+  var dmsText = {
+    all: "<p><strong>One molecule of DMS.</strong> A sulfur atom sits in the middle with four oxygens around it. Two of the oxygens each carry a methyl group: one carbon with three hydrogens.</p>",
+    methyl: "<p><strong>The two methyl groups.</strong> When DMS meets an unpaired A or C, one methyl group leaves the DMS and stays on the base. That methyl group is the yellow dot in the figure above.</p>"
+  };
+  var dmsNow = "all";
+  var mol = H.dms3d($("dms3d"), { onHover: function (a) {
+    $("dmsout").innerHTML = a ? "<p><strong>" + a.el + ": " + a.name + ".</strong> " + (a.methyl ? "Part of a methyl group." : (a.el === "S" ? "The centre of the molecule." : "Bound to the sulfur.")) + "</p>" : dmsText[dmsNow];
+  } });
+  H.seg($("dmsview"), function (v) { dmsNow = v; mol.show(v); $("dmsout").innerHTML = dmsText[v]; });
+  $("dmsout").innerHTML = dmsText.all;
+
+  /* ---------- predict on a second hairpin ---------- */
+  var seq2 = "GCAUCACUGACGAUGC".split("");
+  var picked = {}, checked = false;
+  function target(i) { return (seq2[i] === "A" || seq2[i] === "C") && !hp.isPaired(i); }
+  var fig3 = H.hairpin($("hp3"), { seq: seq2, tips: false, onPick: function (i) {
+    if (checked) { return; }
+    picked[i] = !picked[i]; draw3();
+    var n = Object.keys(picked).filter(function (k) { return picked[k]; }).length;
+    $("out3").innerHTML = "<p>" + n + " marked.</p>";
+  } });
+  function draw3() {
+    fig3.set({
+      cls: function (i) { return (picked[i] ? "hi" : "") + (checked && picked[i] ? (target(i) ? " ok" : " bad") : ""); },
+      marks: function (i) { return checked && target(i) && !picked[i]; }
+    });
+  }
+  $("check3").addEventListener("click", function () {
+    checked = true; draw3();
+    var hit = 0, miss = 0, pairedAC = 0, gu = 0, i;
+    for (i = 0; i < 16; i++) {
+      if (target(i) && picked[i]) { hit++; }
+      if (target(i) && !picked[i]) { miss++; }
+      if (!target(i) && picked[i]) { if (seq2[i] === "G" || seq2[i] === "U") { gu++; } else { pairedAC++; } }
+    }
+    var t = "<p><strong>" + hit + " of 4 found.</strong> DMS marks positions 5, 6, 9 and 10: the unpaired A and C in the loop.</p>";
+    if (pairedAC) { t += "<p>" + pairedAC + " of your picks " + (pairedAC === 1 ? "is an A or C" : "are A or C") + " in the stem. Those are paired, so DMS cannot reach them.</p>"; }
+    if (gu) { t += "<p>" + gu + " of your picks " + (gu === 1 ? "is a G or U" : "are G or U") + ". DMS mapping does not measure those, paired or not.</p>"; }
+    if (miss) { t += "<p>You missed " + miss + ". The yellow dots show them.</p>"; }
+    if (hit === 4 && !pairedAC && !gu) { t += "<p>All correct, with no extra picks.</p>"; }
+    $("out3").innerHTML = t;
+  });
+  $("reset3").addEventListener("click", function () { picked = {}; checked = false; draw3(); $("out3").innerHTML = "<p>Nothing marked yet.</p>"; });
+  draw3();
+
+  H.quiz("quiz", [
+    { q: "One half of a stem is GGCAC, written 5' to 3'. What is the other half, also written 5' to 3'?", r: 0, a: [
+      ["GUGCC", "The two halves run in opposite directions. The last C pairs with the first G, and so on inwards."],
+      ["CCGUG", "These are the right partners, but written in the wrong direction. The partner of the first base comes last."],
+      ["GGCAC", "A base does not pair with a copy of itself. G pairs with C, and A pairs with U."]] },
+    { q: "An A sits in the middle of a stem. What reactivity do you expect?", r: 1, a: [
+      ["High", "High reactivity needs an open pairing side. In a stem that side is used for the base pair."],
+      ["Low", "Its pairing side is hidden in the base pair, so DMS rarely reaches it."],
+      ["It cannot be measured", "A is one of the two bases the method does measure."]] },
+    { q: "A U in a loop shows no DMS signal. Why?", r: 2, a: [
+      ["The U must be paired after all", "No. The method simply does not report on U."],
+      ["The sequencer failed at that position", "Nothing failed. U gives no signal in any sample."],
+      ["DMS chemical mapping does not measure U", "G and U give no information, whether they are paired or not."]] },
+    { q: "A small molecule binds in a loop. What usually happens to the reactivity of the loop bases it covers?", r: 1, a: [
+      ["It goes up", "Covering a base makes it harder for DMS to reach, not easier."],
+      ["It drops", "This local drop is the protection footprint."],
+      ["Nothing changes", "The ligand blocks DMS from the bases it covers, so their reactivity drops."]] }
+  ]);
+})();
+</script>
+</body>
+</html>

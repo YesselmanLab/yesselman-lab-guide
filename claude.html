@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working with Claude · Yesselman Lab RNA Mapping Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem("guide_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+</head>
+<body data-page="claude">
+<div id="mast"></div>
+<main id="main">
+  <div class="night head-band">
+  <header class="page-head">
+    <div>
+    <h1>What can an AI agent do for a new scientist?</h1>
+    <p class="lede">A lot, if you set it up well. In this project the notes, the robot scripts and the analysis code are plain files, and Claude Code works in those files with us. This page shows what it does, how we keep it useful, and the rules that go with it.</p>
+    </div>
+    <div class="head-art" id="headart"></div>
+  </header>
+  </div>
+  <div class="page-body">
+    <nav class="rail" id="rail"></nav>
+    <article class="prose">
+
+      <h2>From a chat to an agent</h2>
+      <p>Claude is an AI assistant made by Anthropic. Most people meet it as a chat: you ask, it answers, and you copy the answer to wherever you need it.</p>
+      <p><button class="term">Claude Code</button> is the same assistant working inside a folder on your computer. It can read the files in that folder, write and run code, look at what the code printed, and try again if it failed. An AI that works through a task in several steps like this is called an <button class="term">agent</button>.</p>
+      <div class="loop">
+        <div><b>You ask</b><p>In plain English. Say what you want and what "done" looks like.</p></div>
+        <div><b>It works</b><p>It reads the files, writes or changes code, runs it, and checks the result.</p></div>
+        <div><b>You check</b><p>You read what it did, ask why, and decide what happens next.</p></div>
+      </div>
+      <p>The difference matters. A chat can tell you how a script should work. An agent can open the script, run it, and show you what it really does.</p>
+
+      <h2>What we use it for</h2>
+      <p>These are real uses from this project, not a wish list.</p>
+      <ul>
+        <li><strong>Explaining code line by line.</strong> The robot's protocol is over a thousand lines of <button class="term">Python</button>. You can ask what any line does, and why it is there.</li>
+        <li><strong>Simulating the robot.</strong> Before a new version of the script goes near the robot, the agent <button class="term" data-term="simulate">simulates</button> it and reads the output for mistakes.</li>
+        <li><strong>Checking numbers.</strong> For example, working out the DMS time of every column of a plate from the log of a water run.</li>
+        <li><strong>Analysis.</strong> Writing short scripts that turn read counts into reactivities and figures, in steps a person can follow.</li>
+        <li><strong>Reading with you.</strong> Going through a paper or a protocol and answering the questions you would be shy to ask in a meeting.</li>
+        <li><strong>Keeping the record.</strong> Updating the project's status file at the end of a session, so the next person knows where things stand.</li>
+        <li><strong>Building things like this site.</strong> These pages and their figures were built with Claude Code from the lab's own notes.</li>
+      </ul>
+
+      <h2>A session, step by step</h2>
+      <p>This is what a working session looks like. Step through it.</p>
+
+      <figure class="fig">
+        <div class="fig-body">
+          <div class="walk">
+            <ol id="sbtns" aria-label="Steps of a session"></ol>
+            <div>
+              <div class="chat" id="schat" aria-live="polite"></div>
+              <div class="readout" id="sout" style="margin-top:0.8rem"></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>A session with Claude Code on the robot project. The exchange is an example written for this page. The file names and the commands are the ones we use.</figcaption>
+      </figure>
+
+      <h2>The notes are the memory</h2>
+      <p>A new chat starts from zero. It does not know what you worked out last week unless that is written somewhere it can read. So the rule in this project is: <strong>chats are throwaway, the notes are the memory.</strong></p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>File</th><th>What it holds</th><th>Who reads it</th></tr></thead>
+          <tbody>
+            <tr><td><code>CLAUDE.md</code></td><td>Standing instructions for the project: the goal, the safety rules, who decides what, where things are.</td><td>The agent, at the start of every session. You too.</td></tr>
+            <tr><td><code>STATUS.md</code></td><td>Where the project stands today, what was done, what is next.</td><td>Everyone. It is updated at the end of every session.</td></tr>
+            <tr><td>Your notes</td><td>What you learned, what you decided and why.</td><td>You, and any agent you point at them.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>For notes we use <button class="term">Obsidian</button>. An Obsidian <button class="term">vault</button> is an ordinary folder of <button class="term">Markdown</button> files, which are plain text. Nothing is locked inside a program, so an agent can read your notes, add to them and link them, and you can read them without it.</p>
+      <p>A vault can be as simple as this:</p>
+      <div class="tree" role="img" aria-label="An example folder of notes: a CLAUDE.md file at the top, then folders for a project, papers and lab notes.">
+        <div><span class="d">my-vault/</span></div>
+        <div>├─ <span class="f star">CLAUDE.md</span><span class="n">your standing instructions. The agent reads this first.</span></div>
+        <div>├─ <span class="d">Robot project/</span></div>
+        <div>│&nbsp;&nbsp;&nbsp;├─ <span class="f star">STATUS.md</span><span class="n">where the project stands and what is next</span></div>
+        <div>│&nbsp;&nbsp;&nbsp;└─ <span class="f">First water run.md</span><span class="n">what you did, saw and decided</span></div>
+        <div>├─ <span class="d">Papers/</span><span class="n">one note per paper you read</span></div>
+        <div>└─ <span class="d">Lab notes/</span><span class="n">what you learn at the bench</span></div>
+      </div>
+      <p class="small">An example. How you arrange yours is up to you: ask your own Claude to help you set it up, and change it as you go.</p>
+      <details>
+        <summary>Why this works better than a long chat</summary>
+        <p>A long chat slows down and loses track of what was said early on. A short note does not. If the state of the work is in a file, you can open a new chat at any time, tell it to read that file, and be working again in a minute. It also means a labmate, or you in six months, can pick the work up.</p>
+      </details>
+      <div class="keep"><p>If it matters, it goes in a file. At the end of a session, ask the agent to write down where things stand.</p></div>
+
+      <h2>The computer basics you need</h2>
+      <p>You do not need to be a programmer. You need to know what four things are, and the agent can teach you the rest as you go.</p>
+      <ul>
+        <li>A <button class="term">terminal</button> is a window where you type commands as text. Claude Code can run in one.</li>
+        <li>A <button class="term">Python</button> script is a text file of instructions, with a name that ends in <code>.py</code>.</li>
+        <li><button class="term" data-term="git">Git</button> keeps every saved version of a folder, so that any change can be seen and undone. A folder tracked by git is a <button class="term">repository</button>.</li>
+        <li><button class="term">GitHub</button> stores a repository online, so that several people can work on the same files.</li>
+      </ul>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>git pull</code></td><td>Gets the newest version of the files from GitHub. Do this first, every session.</td></tr>
+            <tr><td><code>git status</code></td><td>Lists which files you have changed.</td></tr>
+            <tr><td><code>git commit</code></td><td>Saves a snapshot of your changes, with a short message that says what changed. A snapshot is a <button class="term">commit</button>.</td></tr>
+            <tr><td><code>git push</code></td><td>Sends your commits to GitHub, so that others get them.</td></tr>
+            <tr><td><code>python3 name.py</code></td><td>Runs the Python script called name.py.</td></tr>
+            <tr><td><code>opentrons_simulate</code></td><td>Runs a robot protocol on the computer, with no robot attached.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>You can type these yourself or ask the agent to run them. Either way, know what each one does before it runs.</p>
+
+      <h2>Prompts to start with</h2>
+      <p>Good prompts are specific and say what you want back. These work well for a beginner. Press Copy and paste one into a session.</p>
+      <ul class="prompts" id="prompts">
+        <li><span>Pull the repo, read CLAUDE.md and STATUS.md, and tell me in five lines where the project stands.</span></li>
+        <li><span>Explain this script to me line by line. I am new to Python. Stop after each part and ask me a question to check I followed.</span></li>
+        <li><span>Before you change anything, tell me what you plan to do and why.</span></li>
+        <li><span>Simulate this protocol and tell me anything that looks wrong. Show me the lines of the output you used.</span></li>
+        <li><span>Quiz me on what we just did. Three questions, one at a time, and tell me why each answer is right or wrong.</span></li>
+        <li><span>Update STATUS.md with what we did today and what is next. Show me the change before you commit.</span></li>
+      </ul>
+
+      <h2>The rules that go with it</h2>
+      <p>An agent makes you faster. It does not make you right. These rules are how we keep both.</p>
+      <ol>
+        <li><strong>You must be able to explain every step.</strong> If you cannot say in your own words what a script does and why, you are not done. Ask until you can. In this lab you will be asked.</li>
+        <li><strong>It can be wrong, and it sounds sure when it is.</strong> Check every number against its source: the file, the log, the output of the script.</li>
+        <li><strong>It cannot see the lab.</strong> It does not know what is on the deck or what the screen says unless you tell it or send a photo. Never let it guess.</li>
+        <li><strong>It never overrides a safety rule.</strong> No prompt and no answer changes the rules for DMS, for the robot or for real reagents.</li>
+        <li><strong>No passwords and nothing private.</strong> Never paste a password into a chat. Ask before sharing unpublished data outside the lab's own tools.</li>
+        <li><strong>Read before you approve.</strong> When it asks to run a command or change a file, read what it is about to do. If you do not understand it, ask first.</li>
+        <li><strong>Coursework has its own rules.</strong> For classes, follow your instructor's policy on AI. The way we work in the lab does not carry over.</li>
+      </ol>
+      <div class="keep"><p>Use it to understand more, not to understand less. The test is simple: could you explain this to the group without it?</p></div>
+
+      <h2>Getting set up</h2>
+      <p>Justin will set you up in person and work through a first session with you. You will need four things:</p>
+      <ul>
+        <li><strong>A laptop.</strong></li>
+        <li><strong>A GitHub account,</strong> added to the lab's repository.</li>
+        <li><strong>Obsidian,</strong> for your notes. It is free.</li>
+        <li><strong>A Claude plan that includes Claude Code.</strong> Claude Code comes with the paid plans, not with the free one. The lab does not have a shared account yet, so for now each person uses their own, and Justin strongly recommends getting one. Plans and prices change: check them at <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a>, and talk to Justin if you are unsure which to pick.</li>
+      </ul>
+
+      <h2>Check yourself</h2>
+      <p class="quiz-intro">Optional. Each answer comes with the reason, and nothing is saved.</p>
+      <div class="quiz" id="quiz"></div>
+
+      <nav id="next"></nav>
+    </article>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = H.$;
+
+  /* ---------- a session, step by step ---------- */
+  var steps = [
+    { n: "Start from the files",
+      you: "Pull the repo, read <code>CLAUDE.md</code> and <code>STATUS.md</code>, and tell me what to do this week.",
+      cl: "Pulled. Two new commits since your last session.<ul><li>The first protocol step has run with water, for 16 and for 48 samples.</li><li>Next in the box for this week: run the bead purification step with water, filmed.</li></ul>Want the checklist for that run?",
+      why: "<p><strong>Why start here.</strong> The agent knows nothing about last week. Two files bring it up to date in seconds, and you get the same summary.</p>" },
+    { n: "Ask it to explain",
+      you: "Before that, explain how the script times the DMS reaction. I am new to Python.",
+      cl: "The reaction time is set in one line:<ul><li><code>dms_time = 360</code> is six minutes, written in seconds.</li><li>Adding DMS to a column and later adding the quench both take time. The script subtracts that pipetting time from the wait, so the total comes to six minutes.</li></ul>Shall I show you where the pipetting time comes from?",
+      why: "<p><strong>Why ask.</strong> You will be asked to explain this yourself. Keep asking until every line makes sense to you.</p>" },
+    { n: "Let it simulate",
+      you: "Simulate the script for 48 samples and tell me the wait it works out.",
+      cl: "Ran <code>opentrons_simulate</code> with 48 samples. No errors. I read the wait from the output and saved the output next to the script, so you can check the line I used.",
+      why: "<p><strong>Why simulate.</strong> A mistake found on the computer costs nothing. The same mistake on the robot can break a pipette.</p>" },
+    { n: "Check it yourself",
+      you: "Show me the lines of the output you got that number from.",
+      cl: "Here they are, with the line numbers in the saved file. The delay step is the one between the last DMS column and the first quench column.",
+      why: "<p><strong>Why check.</strong> An agent can misread an output, and it will sound just as sure. A number you have seen at its source is one you can defend.</p>" },
+    { n: "Write it down",
+      you: "Update <code>STATUS.md</code> with what we did and what is next. Show me the change before you commit.",
+      cl: "Here is the change: three lines in the log and one new line under next steps. Say yes and I will commit it with the message \"Simulated 48 samples, checked DMS wait\".",
+      why: "<p><strong>Why write it down.</strong> The chat ends here. The file is what the next session, and the next person, will read.</p>" }
+  ];
+  function showStep(i) {
+    var s = steps[i];
+    H.all("button", $("sbtns")).forEach(function (x, j) { x.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+    $("schat").innerHTML = '<div class="you"><span class="who">you</span>' + s.you + '</div><div class="cl"><span class="who">claude code</span>' + s.cl + "</div>";
+    $("sout").innerHTML = s.why;
+  }
+  steps.forEach(function (s, i) {
+    var li = document.createElement("li");
+    var b = H.h("button", { type: "button", "aria-pressed": "false" }, '<span class="n">' + (i + 1) + "</span><span>" + s.n + "</span>");
+    b.addEventListener("click", function () { showStep(i); });
+    li.appendChild(b); $("sbtns").appendChild(li);
+  });
+  showStep(0);
+
+  /* ---------- copy a prompt ---------- */
+  H.all("li", $("prompts")).forEach(function (li) {
+    var text = li.querySelector("span").textContent;
+    var b = H.h("button", { type: "button", "aria-label": "Copy this prompt" }, "Copy");
+    b.addEventListener("click", function () {
+      function done(ok) { b.textContent = ok ? "Copied" : "Select it"; setTimeout(function () { b.textContent = "Copy"; }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); }
+      else { done(false); }
+    });
+    li.appendChild(b);
+  });
+
+  H.quiz("quiz", [
+    { q: "You open a new chat on Monday. What does it know about the work you did on Friday?", r: 2, a: [
+      ["Everything, because it is the same assistant", "A new chat starts from zero. It is the same assistant, but not the same conversation."],
+      ["Nothing, and there is no way to tell it", "It starts from zero, but there is a way: point it at the files."],
+      ["Only what is written in the files it reads", "That is why the state of the work goes into STATUS.md and your notes."]] },
+    { q: "The agent tells you a wait time in the robot script is 215 seconds. What do you do before you repeat that number to anyone?", r: 0, a: [
+      ["Look at the line of the output it came from", "A number you have seen at its source is one you can defend."],
+      ["Ask it whether it is sure", "It will usually say yes, right or wrong. Go to the source."],
+      ["Nothing. It ran the simulation, so the number is right", "It can misread an output. Check the line yourself."]] },
+    { q: "Why is every new robot script simulated before it runs on the robot?", r: 1, a: [
+      ["Because the robot is slow", "Speed is not the reason."],
+      ["Because a mistake found on the computer costs nothing, and the same mistake on the robot can break a part", "Simulation catches many mistakes before anything moves."],
+      ["Because the simulation proves the chemistry will work", "It only checks that the moves and volumes are possible. Whether the chemistry works is tested with water runs and then against work by hand."]] }
+  ]);
+})();
+</script>
+</body>
+</html>

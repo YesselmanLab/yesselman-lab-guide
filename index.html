@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yesselman Lab RNA Mapping Guide</title>
+<meta name="description" content="The guide for new members of the Yesselman Lab: RNA basics, DMS chemical mapping, reading the data, and the pipetting robot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem("guide_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+</head>
+<body data-page="home">
+<div id="mast"></div>
+<main id="main">
+
+  <section class="night hero-band">
+    <div class="wrap hero">
+      <div>
+        <h1>Read the shape of an RNA, one base at a time.</h1>
+        <p class="lede">The guide for new members of the Yesselman Lab: what we measure, how the experiment works, and the robot we are teaching to run it. Start by running the experiment yourself.</p>
+        <div class="hero-play" data-invite data-hint="Run the experiment">
+          <div class="seg" id="heroseg" role="group" aria-label="What is in the tube">
+            <button data-v="none" aria-pressed="true">RNA only</button>
+            <button data-v="dms" aria-pressed="false">Add DMS</button>
+            <button data-v="lig" aria-pressed="false">DMS + ligand</button>
+          </div>
+          <div class="readout" id="heroout" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <div class="hero-view">
+          <p class="hero-how" id="herohow"></p>
+          <div class="hero-tools">
+            <div class="seg quiet" id="viewseg" role="group" aria-label="How the RNA is drawn">
+              <button data-v="3d" aria-pressed="true">3D model</button>
+              <button data-v="flat" aria-pressed="false">Flat drawing</button>
+            </div>
+          </div>
+          <canvas id="hero3d" role="img" aria-label="A simple 3D model of an RNA hairpin of 16 bases: a short helical stem of five base pairs with a loop of six bases on top. Yellow marks show the bases that DMS has reacted with. Use the arrow keys to turn it."></canvas>
+          <div class="flat" id="flatbox" hidden><svg id="herohp" role="img" aria-label="The same hairpin as a flat drawing. Yellow dots mark the bases that DMS has reacted with."></svg></div>
+        </div>
+        <div class="hero-bars">
+          <svg id="herobars" role="img" aria-label="Bar chart of the reactivity at each of the 16 positions"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap band">
+    <div class="ask">
+      <h2>Which small molecules bind which RNAs, and how tightly?</h2>
+      <p>RNA is a chain that folds into a shape. Some shapes have a pocket, and <strong>a small molecule that fits the pocket can bind there</strong>.</p>
+      <p>Most medicines today bind a protein. If we could tell which small molecules bind which RNA shapes, medicines could be designed to bind RNA as well. A fast and reliable way to measure that is still missing.</p>
+      <p>The lab measures it for many RNAs at once, with a method called DMS chemical mapping. You ran it above. For every A and C in an RNA, it tells us whether that base is <strong>exposed</strong> or <strong>protected</strong>.</p>
+      <p class="small">This guide covers one project in the lab. For the lab's research as a whole, see <a class="lablink" href="https://yesselmanlab.com/" target="_blank" rel="noopener">the Yesselman Lab website</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap band">
+    <div class="split">
+      <div class="say">
+        <h2>Six minutes of chemistry, days of work around it</h2>
+        <p>The DMS reaction takes six minutes. Getting an RNA ready for it, and getting a number out of it, takes five stages.</p>
+        <p>On the way the molecule changes type twice: DNA, then RNA, then DNA again. Click a stage to see why.</p>
+        <a class="more" href="workflow.html">The workflow</a>
+      </div>
+      <div class="fig-body">
+        <div class="track" id="track" role="group" aria-label="The five stages"></div>
+        <div class="stage" id="stage" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap band">
+    <div class="split flip">
+      <div class="fig-body">
+        <label class="slider" for="lig">Ligand in the tube: <span id="ligv"></span></label>
+        <input type="range" id="lig" min="-1" max="3" step="0.02" value="-1">
+        <div class="fig-cols">
+          <svg id="grid" role="img" aria-label="One hundred RNA molecules drawn as circles. Filled circles have a ligand bound."></svg>
+          <svg id="mini" role="img" aria-label="Reactivity of a covered base against ligand concentration. A dot moves along the curve as the slider moves."></svg>
+        </div>
+        <div class="readout" id="ligout" aria-live="polite"></div>
+        <p class="small" style="margin:0.6rem 0 0">Made-up numbers, to show the pattern. Half of this RNA is bound at 10 µM.</p>
+      </div>
+      <div class="say">
+        <h2>More ligand, less signal</h2>
+        <p>One measurement shows that a ligand binds. To learn how tightly, we repeat it with more and more ligand and watch the reactivity of the covered bases fall.</p>
+        <p>The concentration at which half of the RNA is bound is the dissociation constant, K<sub>d</sub>. A small K<sub>d</sub> means tight binding.</p>
+        <a class="more" href="data.html">Reading the data</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="night photo-hero">
+    <img src="photos/flex_deck_full.jpg" alt="The deck of the Opentrons Flex seen from above: yellow and magenta racks of pipette tips, 96-well plates, and a thermocycler with its lid open." width="1600" height="1200" loading="lazy">
+    <div class="wrap">
+      <div class="say">
+        <h2>Every tube, pipetted exactly alike</h2>
+        <p>In a titration, the only thing that should differ between tubes is the ligand. A few seconds more DMS in one tube moves its point off the curve, for a reason that has nothing to do with binding.</p>
+        <p>By hand that is hard to avoid. So we are testing an Opentrons Flex pipetting robot: one step at a time, with water first, until its results match careful work by hand.</p>
+        <a class="more" href="robot.html">The robot</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap band" style="padding-top:clamp(3.5rem,8vw,6.5rem)">
+    <div class="split flip">
+      <div class="chat" aria-label="An example of a session with Claude Code">
+        <div class="you"><span class="who">you</span>Read STATUS.md and tell me where the robot project stands. Then explain the DMS timing in the protocol, line by line.</div>
+        <div class="cl"><span class="who">claude code</span>The first protocol step has run with water. In the protocol, the wait between adding DMS and adding the quench is set here:
+          <ul><li><code>dms_time = 360</code> is the six minutes, in seconds.</li><li>The script subtracts the time the robot spends pipetting from the wait, so the total comes to six minutes.</li></ul>
+          Want me to simulate it and show the timing for each column?</div>
+      </div>
+      <div class="say">
+        <h2>Notes and code that an AI can read with you</h2>
+        <p>Our notes, protocols and code are plain files. Claude Code, an AI agent, works in those files with us: it explains code line by line, simulates a robot protocol before anything moves, and checks numbers.</p>
+        <p>It does not replace understanding. You will be asked to explain every step yourself.</p>
+        <a class="more" href="claude.html">Working with Claude</a>
+        <p class="small" style="margin-top:1rem">The exchange shown is an example written for this page.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap band">
+    <h2>Where to go from here</h2>
+    <p class="lede" style="margin-top:0.8rem">Open any section. They do not have to be read in order, though Basics is the best place to start.</p>
+    <ul class="contents" id="contents"></ul>
+  </section>
+
+</main>
+<div id="foot"></div>
+<script src="assets/site.js"></script>
+<script src="assets/model3d.js"></script>
+<script>
+(function () {
+  "use strict";
+  var hp = H.hp, $ = H.$, el = H.el;
+
+  /* ---------- the opening figure: the experiment on one hairpin ---------- */
+  var text = {
+    none: "<p><strong>RNA only.</strong> A chain of 16 bases, folded back on itself. Five base pairs make the stem. Six unpaired bases make the loop.</p>",
+    dms: "<p><strong>DMS marks the unpaired A and C.</strong> Positions 5, 6, 7, 8 and 10 light up. The A and C in the stem are paired, so DMS cannot reach them.</p>",
+    lig: "<p><strong>A ligand sits in the loop.</strong> It covers positions 5 and 6, so DMS cannot reach them and their bars drop. That drop is how we see binding.</p>"
+  };
+  var bars = H.bars($("herobars"));
+  var flat = H.hairpin($("herohp"), {});
+  var model = H.hairpin3d($("hero3d"), { onHover: function (i) { bars.mark(i); } });
+  var mode = "none";
+  function show(m) {
+    mode = m;
+    model.set(m);
+    flat.set({
+      cls: function (i) { return m === "none" ? "" : hp.shade(hp.react(i, m)); },
+      marks: function (i) { var r = hp.react(i, m); return m !== "none" && r !== null && r >= 0.03; },
+      ligand: m === "lig"
+    });
+    bars.set(hp.seq.map(function (_, i) { return hp.react(i, m); }));
+    $("heroout").innerHTML = text[m];
+  }
+  H.seg($("heroseg"), show);
+  show("none");
+  bars.onHover(function (i) { model.mark(i); flat.mark(i); });
+  flat.onHover(function (i) { bars.mark(i); });
+  var how = { "3d": H.ICON.turn + "Drag to turn it. Point at a base.", flat: H.ICON.hand + "The same RNA, drawn flat. Point at a base." };
+  H.seg($("viewseg"), function (v) {
+    $("hero3d").hidden = v !== "3d"; $("flatbox").hidden = v !== "flat";
+    $("herohow").innerHTML = how[v];
+  });
+  $("herohow").innerHTML = how["3d"];
+
+  /* ---------- the five stages ---------- */
+  var DS = '<svg viewBox="0 0 32 14" aria-hidden="true"><path d="M2 4h28M2 10h28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var SS = '<svg viewBox="0 0 32 14" aria-hidden="true"><path d="M2 7c4-7 6 7 10 0s6 7 10 0 6 7 8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var stages = [
+    { t: "Primer assembly", s: "build the DNA", inn: "6 short DNA pieces", out: "222 bp DNA", mol: "DNA", time: "about 5 hours",
+      what: "Six short pieces of DNA overlap at their ends. A PCR joins them into one full-length DNA.",
+      why: "DNA is stable and cheap to build. It is the template we keep in the freezer." },
+    { t: "Transcription", s: "copy it into RNA", inn: "222 bp DNA", out: "202 nt RNA", mol: "RNA", time: "about 6 hours",
+      what: "An enzyme, T7 RNA polymerase, copies the DNA into RNA. The DNA is then removed and the RNA is purified.",
+      why: "RNA is the molecule we study. It is fragile, so we make it when we need it." },
+    { t: "Chemical mapping", s: "mark it with DMS", inn: "202 nt RNA", out: "333 bp DNA library", mol: "DNA", time: "about 9 hours, over two days",
+      what: "Fold the RNA. Add DMS for exactly 6 minutes, then stop the reaction. Copy the RNA back into DNA, which writes a mutation at every marked base.",
+      why: "This is the experiment itself, and the stage the robot will take over." },
+    { t: "Sequencing", s: "read the DNA", inn: "pooled libraries", out: "millions of reads", mol: "data", time: "one run on a sequencer",
+      what: "Samples carry different barcodes, so they are pooled and read together. The sequencer returns the sequence of each DNA molecule.",
+      why: "The sequencer reads DNA, not RNA. That is why the marks had to be copied into DNA." },
+    { t: "Data processing", s: "count the mutations", inn: "reads", out: "one number per A and C", mol: "data", time: "on the computer",
+      what: "Reads are sorted by barcode and matched to their RNA. At every position we count the reads that cover it and the reads with a mutation there.",
+      why: "Mutated reads divided by covering reads is the reactivity: the bars in the first figure." }
+  ];
+  var A = '<path class="d-thin" d="M0 0h20M14 -5l6 5-6 5" fill="none" transform="translate(';
+  function arrow(x, y) { return A + x + " " + y + ')"/>'; }
+  var pics = [
+    '<path class="d-blue" d="M10 36h40M70 36h40M130 36h40"/><path class="d-line" d="M40 48h40M100 48h40M160 48h40"/>' + arrow(214, 42) +
+      '<path class="d-blue" d="M250 36h100"/><path class="d-line" d="M250 48h100"/><text x="105" y="76" text-anchor="middle">six pieces that overlap</text><text x="300" y="76" text-anchor="middle">one full-length DNA</text>',
+    '<path class="d-line" d="M16 34h328M16 46h328"/><ellipse class="d-bluefill" cx="150" cy="40" rx="30" ry="19"/><path class="d-blue" d="M172 54c10 16 18-6 30 8s18-8 30 6 18-8 30 6 18-8 30 4"/>' +
+      '<text x="150" y="14" text-anchor="middle">T7 RNA polymerase</text><text x="20" y="24">DNA</text><text x="330" y="92" text-anchor="end">RNA</text>',
+    '<path class="d-line" d="M62 46v40M78 46v40M62 58h16M62 70h16M62 82h16"/><circle class="d-fill" cx="70" cy="30" r="18"/><circle class="d-mark" cx="56" cy="18" r="5"/><circle class="d-mark" cx="70" cy="12" r="5"/><circle class="d-mark" cx="85" cy="20" r="5"/>' +
+      arrow(126, 46) + '<text x="136" y="32" text-anchor="middle">copy into DNA</text><path class="d-line" d="M180 46h164"/><rect class="d-mark" x="226" y="39" width="9" height="14" rx="2"/><rect class="d-mark" x="286" y="39" width="9" height="14" rx="2"/><text x="262" y="76" text-anchor="middle">each mark is now a mutation</text><text x="70" y="96" text-anchor="middle"></text>',
+    '<rect class="d-fill" x="14" y="16" width="150" height="62" rx="10"/>' + [[40, 34], [62, 56], [84, 36], [108, 58], [130, 34], [48, 62], [142, 60], [98, 26]].map(function (c) { return '<circle class="d-bluefill" cx="' + c[0] + '" cy="' + c[1] + '" r="5.5"/>'; }).join("") +
+      arrow(184, 46) + '<path class="d-blue" d="M224 24h112M224 38h96M224 52h118M224 66h88"/><text x="89" y="92" text-anchor="middle">flow cell</text><text x="282" y="88" text-anchor="middle">reads</text>',
+    '<path class="d-line" d="M16 20h170M16 34h170M16 48h170M16 62h170M16 76h170"/><rect class="d-thin" x="96" y="10" width="14" height="76" rx="4" stroke-dasharray="3 3"/><rect class="d-mark" x="98" y="29" width="10" height="10" rx="2"/><rect class="d-mark" x="98" y="57" width="10" height="10" rx="2"/>' +
+      arrow(206, 46) + '<path class="d-thin" d="M250 80h96"/><rect class="d-fill" x="262" y="62" width="14" height="18"/><rect class="d-mark" x="286" y="26" width="14" height="54"/><rect class="d-fill" x="310" y="70" width="14" height="10"/><text x="298" y="94" text-anchor="middle">one number per base</text>'
+  ];
+  function chip(m) { return m === "data" ? '<span class="strand">data</span>' : '<span class="strand">' + (m === "RNA" ? SS : DS) + m + "</span>"; }
+  function showStage(i) {
+    var s = stages[i];
+    H.all("button", $("track")).forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+    $("stage").innerHTML = '<div class="io"><div><span class="k">In</span><span class="v">' + s.inn + '</span></div><div><span class="k">Out</span><span class="v">' + s.out + '</span></div><div><span class="k">Ends as</span>' + chip(s.mol) + '</div><div><span class="k">Takes</span><span>' + s.time + "</span></div></div>" +
+      "<div><p>" + s.what + "</p><p><strong>Why.</strong> " + s.why + '</p></div><div class="pic"><svg class="draw" viewBox="0 0 360 98" aria-hidden="true">' + pics[i] + "</svg></div>";
+  }
+  stages.forEach(function (s, i) {
+    var b = H.h("button", { type: "button", "aria-pressed": "false" }, '<span class="dot"></span><b>' + s.t + "</b><small>" + s.s + "</small>");
+    b.addEventListener("click", function () { showStage(i); });
+    $("track").appendChild(b);
+  });
+  showStage(2);
+
+  /* ---------- more ligand, less signal ---------- */
+  var RF = 0.05, RB = 0.01, KD = 10;
+  function react(c) { return RF - (RF - RB) * c / (c + KD); }
+  function nice(v) { return v < 1 ? v.toFixed(2) : (v < 10 ? v.toFixed(1) : v.toFixed(0)); }
+  var order = [], dots = [];
+  (function () {
+    var i, j, t, seed = 7, g = $("grid");
+    for (i = 0; i < 100; i++) { order.push(i); }
+    for (i = 99; i > 0; i--) { seed = (seed * 9301 + 49297) % 233280; j = Math.floor(seed / 233280 * (i + 1)); t = order[i]; order[i] = order[j]; order[j] = t; }
+    g.setAttribute("viewBox", "0 0 300 300");
+    for (i = 0; i < 100; i++) {
+      dots[i] = el("circle", { cx: 24 + (i % 10) * 28, cy: 24 + Math.floor(i / 10) * 28, r: 9.5, "class": "s-ink", "stroke-width": 1.5, fill: "var(--surface)" });
+      dots[i].style.transition = "fill 160ms ease";
+      g.appendChild(dots[i]);
+    }
+  })();
+  var mini = $("mini"), marker, drop;
+  (function () {
+    mini.setAttribute("viewBox", "0 0 300 300");
+    var x0 = 46, x1 = 290, y0 = 250, y1 = 20, d = "", l, c;
+    function X(c) { return x0 + (x1 - x0) * (Math.log(c) / Math.LN10 + 1) / 4; }
+    function Y(r) { return y0 - (y0 - y1) * r / 0.06; }
+    [0, 0.02, 0.04, 0.06].forEach(function (v) {
+      mini.appendChild(el("line", { x1: x0, y1: Y(v), x2: x1, y2: Y(v), "class": "ln-soft" }));
+      mini.appendChild(el("text", { x: x0 - 6, y: Y(v) + 4, "font-size": 11, "text-anchor": "end" }, v.toFixed(2)));
+    });
+    [0.1, 1, 10, 100, 1000].forEach(function (c) { mini.appendChild(el("text", { x: X(c), y: y0 + 18, "font-size": 11, "text-anchor": "middle" }, String(c))); });
+    mini.appendChild(el("text", { x: (x0 + x1) / 2, y: y0 + 38, "font-size": 11.5, "text-anchor": "middle" }, "ligand (µM)"));
+    mini.appendChild(el("text", { x: 12, y: (y0 + y1) / 2, "font-size": 11.5, "text-anchor": "middle", transform: "rotate(-90 12 " + ((y0 + y1) / 2) + ")" }, "reactivity"));
+    for (l = -1; l <= 3.001; l += 0.05) { c = Math.pow(10, l); d += (d ? "L" : "M") + X(c).toFixed(1) + " " + Y(react(c)).toFixed(1); }
+    mini.appendChild(el("path", { d: d, "class": "ln-ink", "stroke-width": 2.5 }));
+    drop = el("line", { "class": "s-lig", "stroke-width": 1.5, "stroke-dasharray": "4 4", y2: y0 }); mini.appendChild(drop);
+    marker = el("circle", { r: 8, "class": "f-lig", style: "stroke:var(--surface)", "stroke-width": 2.5 }); mini.appendChild(marker);
+    mini._X = X; mini._Y = Y;
+  })();
+  function drawLig() {
+    var c = Math.pow(10, parseFloat($("lig").value)), f = c / (c + KD), nb = Math.round(100 * f), i;
+    for (i = 0; i < 100; i++) { dots[order[i]].setAttribute("fill", i < nb ? "var(--lig)" : "var(--surface)"); }
+    marker.setAttribute("cx", mini._X(c)); marker.setAttribute("cy", mini._Y(react(c)));
+    drop.setAttribute("x1", mini._X(c)); drop.setAttribute("x2", mini._X(c)); drop.setAttribute("y1", mini._Y(react(c)));
+    $("ligv").textContent = nice(c) + " µM";
+    $("ligout").innerHTML = "<p><strong>" + nb + " of 100</strong> RNA molecules have a ligand bound. Reactivity of a covered base: <strong>" + react(c).toFixed(3) + "</strong>.</p>";
+  }
+  $("lig").addEventListener("input", drawLig); drawLig();
+
+  /* ---------- contents ---------- */
+  H.PAGES.forEach(function (p) {
+    $("contents").appendChild(H.h("li", {}, '<a href="' + p.file + '"><b>' + p.t + "</b><span>" + p.d + "</span></a>"));
+  });
+})();
+</script>
+</body>
+</html>
